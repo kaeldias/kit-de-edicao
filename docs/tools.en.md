@@ -10,6 +10,9 @@ After installation, open a terminal in the kit directory. Replace `PYTHON` with 
 | Transcribe speech | `PYTHON ferramentas/transcrever.py input.mp4 speech.json --idioma en` | Optional. Install `PYTHON -m pip install faster-whisper`. The `small` model downloads on first use. Uses CPU and word timestamps. Change the model with `--modelo name`. Review the output. |
 | Find spoken edit notes | `PYTHON ferramentas/notas_gravacao.py speech.json notes.json --inicio "edit note" --fim "end note"` | Included. Say the chosen markers while recording and review the suggested cut times. Accepts the transcription JSON above. |
 | Normalize volume | `PYTHON ferramentas/normalizar_audio_2passos.py input.wav output.wav` | Included. FFmpeg with loudnorm filter. Listen to the result. |
+| Cut silences | `PYTHON ferramentas/cortar_silencios.py input.mp4 output.mp4 --limiar -40 --duracao-minima 0.5` | Included. FFmpeg with silencedetect. Use `--listar` to see the intervals before cutting. Listen to the result before using it. |
+| Create a style profile | `PYTHON ferramentas/configurar_perfil.py projeto-inicial` | Included. Asks for pace, subtitle style, volume, fonts and colors and writes perfil.json in the project. |
+| Create short subtitles | `PYTHON ferramentas/gerar_srt.py transcript.json subtitles.srt --palavras-por-legenda 3` | Included. Splits each segment into subtitles of up to N words. |
 | Generate sound effects | `PYTHON ferramentas/gerar_sfx.py effects` | Included. Use a new output folder. Pick and adjust the synthetic effects during editing. |
 | Validate subtitles | `PYTHON ferramentas/validar_srt.py subtitles.srt` | Included. Checks SRT structure and timing. Compare text and synchronization against speech. |
 | Review an edit | `PYTHON ferramentas/folha_revisao.py video.mp4 review` | Included. Produces timestamped frames and a review form. Watch and listen to the full export too. |
@@ -19,7 +22,7 @@ After installation, open a terminal in the kit directory. Replace `PYTHON` with 
 | Build a frame grid | `PYTHON ferramentas/juntar_quadros.py sheet.jpg image1.jpg image2.jpg --colunas 2 --altura 480` | Included. The first argument is the new output file. See [audio tools](extensoes.en.md). |
 | Separate voice and accompaniment | `PYTHON ferramentas/separar_audio.py input.mp4 separated-audio` | Optional. Install `PYTHON -m pip install demucs`. See [audio tools](extensoes.en.md). |
 | Hand off to another AI | Copy `docs/handoff-template.md` into the project and record decisions and next steps. | Included. The installer creates `projeto-inicial/CONTINUAR.md`. |
-| Learn editing | [Tutorial](tutorial.en.md), [review](review.en.md) and [skills](skills.en.md) | Included. The tutorial walks through a first video. |
+| Learn editing | [Tutorial](tutorial.en.md), [review](review.en.md), [pitfalls](pitfalls.md) and [skills](skills.en.md) | Included. The tutorial walks through a first video. |
 
 Use a timeline editor compatible with your operating system for cutting, assembly and mixing. For generated scenes and other AI tools, see the [local AI guide](local-ai.en.md) and follow the installation and licenses of the selected projects. Models, source footage and voices require files from the user.
 

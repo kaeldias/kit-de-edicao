@@ -10,6 +10,9 @@ Depois de instalar o kit, abra um terminal na pasta dele. Nos exemplos, substitu
 | Transcrever falas | `PYTHON ferramentas/transcrever.py entrada.mp4 fala.json --idioma en` | Opcional. Instale `PYTHON -m pip install faster-whisper`; o modelo `small` é baixado no primeiro uso. Processamento por CPU, com marcação de palavras. Troque o modelo por `--modelo nome` e idioma por `--idioma en`. Revise os resultados. |
 | Encontrar recados falados | `PYTHON ferramentas/notas_gravacao.py fala.json recados.json --inicio "nota de edição" --fim "fim da nota"` | Incluído. Diga “nota de edição” e finalize com “fim da nota”. Confira os tempos antes de cortar. Aceita JSON da transcrição acima. |
 | Equilibrar volume | `PYTHON ferramentas/normalizar_audio_2passos.py entrada.wav saida.wav` | Incluído. FFmpeg com filtro loudnorm. O resultado deve ser escutado. |
+| Cortar silêncios | `PYTHON ferramentas/cortar_silencios.py entrada.mp4 saida.mp4 --limiar -40 --duracao-minima 0.5` | Incluído. FFmpeg com silencedetect. Use `--listar` para ver os intervalos antes de cortar. Ouça o resultado antes de usar. |
+| Criar perfil de estilo | `PYTHON ferramentas/configurar_perfil.py projeto-inicial` | Incluído. Pergunta ritmo, legenda, volume, fontes e cores e grava perfil.json no projeto. |
+| Criar legenda curta | `PYTHON ferramentas/gerar_srt.py transcricao.json legenda.srt --palavras-por-legenda 3` | Incluído. Divide cada trecho em legendas de até N palavras. |
 | Criar efeitos sonoros | `PYTHON ferramentas/gerar_sfx.py efeitos` | Incluído. Pasta de saída nova. Efeitos sintéticos para escolher e ajustar na montagem. |
 | Conferir arquivo de legendas | `PYTHON ferramentas/validar_srt.py legenda.srt` | Incluído. Confere formato e tempos. Compare texto e sincronia com a fala. |
 | Revisar a montagem | `PYTHON ferramentas/folha_revisao.py video.mp4 revisao` | Incluído. Gera quadros com tempo e um formulário de revisão. Assista ao vídeo e ouça o áudio também. |
@@ -19,7 +22,7 @@ Depois de instalar o kit, abra um terminal na pasta dele. Nos exemplos, substitu
 | Montar grade de quadros | `PYTHON ferramentas/juntar_quadros.py grade.jpg foto1.jpg foto2.jpg --colunas 2 --altura 480` | Incluído. O primeiro argumento é o arquivo de saída, que precisa ser novo. Veja [ferramentas de áudio](extensoes.pt-BR.md). |
 | Separar voz e acompanhamento | `PYTHON ferramentas/separar_audio.py entrada.mp4 saida-separada` | Opcional. Instale `PYTHON -m pip install demucs`. Veja [ferramentas de áudio](extensoes.pt-BR.md). |
 | Continuar com outra IA | Copie `docs/handoff-template.md` para o projeto e preencha decisões e próximos passos. | Incluído. O instalador cria um modelo em `projeto-inicial/CONTINUAR.md`. |
-| Aprender edição | [Tutorial](tutorial.pt-BR.md), [revisão](revisao.md) e [skills](skills.pt-BR.md) | Incluídos. O tutorial percorre o primeiro vídeo. |
+| Aprender edição | [Tutorial](tutorial.pt-BR.md), [revisão](revisao.md), [armadilhas](armadilhas.md) e [skills](skills.pt-BR.md) | Incluídos. O tutorial percorre o primeiro vídeo. |
 
 Para corte, montagem e mixagem com uma linha do tempo, use um editor compatível com seu sistema. Para geração de cenas e ferramentas adicionais de IA, consulte o [guia de IA local](video-ia-local.md) e siga a instalação e as licenças dos projetos escolhidos. Modelos, vídeos e vozes pertencem aos respectivos projetos e exigem arquivos próprios.
 
