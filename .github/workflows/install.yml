@@ -1,0 +1,41 @@
+name: Install and try the kit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provide FFmpeg on hosted Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+          }
+      - name: Install on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./instalar.ps1 -Teste
+      - name: Install on macOS and Linux
+        if: runner.os != 'Windows'
+        run: bash instalar.sh --test
+      - name: Check both agent registrations
+        shell: python
+        run: |
+          from pathlib import Path
+          skills = ["brag-slim","kit-editing-coach"]
+          for folder in [".agents", ".claude"]:
+              for name in skills:
+                  entry = Path(folder, "skills", name, "SKILL.md")
+                  assert entry.is_file(), entry
+                  assert Path("skills", name, "SKILL.md").is_file()

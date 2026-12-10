@@ -1,50 +1,34 @@
-# Kit de edição local
+# Local Video Editing Kit
 
-Ferramentas para preparar vídeos, normalizar o áudio, gerar efeitos sonoros e revisar o resultado. Os comandos rodam localmente; arquivos pessoais não precisam ser enviados a serviços externos.
+Prepare short videos with Python, FFmpeg, and optional AI-assisted workflows. This toolkit provides media preparation, audio loudness normalization, subtitle validation, reference analysis, and contact sheets. It was developed on Windows with Intel graphics and can fall back to CPU encoding.
 
-## Requisitos
+[Português brasileiro](README.pt-BR.md) · [Step-by-step tutorial](docs/tutorial.en.md) · [AI and skills](docs/skills.en.md) · [Review checklist](docs/revisao.md)
 
-- Python 3.10 ou posterior e FFmpeg/FFprobe disponíveis no PATH. Para HDR, o FFmpeg precisa dos filtros `zscale` e `tonemap`.
-- Instale as dependências na pasta do projeto: `python -m pip install -r requirements.txt`. A instalação busca pacotes na internet; não inclui modelos de IA.
-- O preparo tenta Intel Quick Sync Video (QSV) depois de testá-lo; se indisponível, usa `libx264`. Outros recursos da GPU e NPU não são utilizados automaticamente.
+## Start on Windows
 
-## Experimente sem arquivos pessoais
+Install Python 3.10 or later with Python available on PATH. Clone the repository, open PowerShell in its folder, and run:
 
-No terminal, na pasta do kit, crie um vídeo sintético e rode:
+    powershell -ExecutionPolicy Bypass -File ./instalar.ps1 -Teste
 
-```powershell
-mkdir saidas
-ffmpeg -f lavfi -i testsrc2=size=360x640:rate=24:duration=4 -f lavfi -i sine=frequency=440:sample_rate=48000:duration=4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest saidas/exemplo.mp4
-python ferramentas/preparar_midia_galaxy.py saidas/exemplo.mp4 saidas/preparado.mp4
-python ferramentas/normalizar_audio_2passos.py saidas/preparado.mp4 saidas/normalizado.mp4
-python ferramentas/folha_revisao.py saidas/normalizado.mp4 saidas/revisao --passo 1
-python ferramentas/gerar_sfx.py saidas/efeitos
-```
+The installer creates a local Python environment, installs Python dependencies, and checks FFmpeg. If FFmpeg is missing, it uses Windows Package Manager (winget). It runs the bundled skills installer and creates a four-second synthetic test clip under saidas. Downloading packages needs internet access. Existing test outputs are preserved.
 
-As ferramentas exigem destinos novos. A folha reúne quadros com tempos e cria um formulário de revisão. Os efeitos são sintetizados localmente. A normalização define o volume, mas não remove ruído; escute e confira o áudio final, inclusive após compressão AAC. Para outros formatos e alvos: `python ferramentas/normalizar_audio_2passos.py --help`.
+On macOS or Linux, run the equivalent command:
 
-## Fluxo de edição
+    bash instalar.sh --test
 
-1. Mantenha os originais em uma pasta separada. Prepare cópias para edição; a conversão HDR para SDR deve ser conferida visualmente.
-2. Monte o vídeo em seu editor. Planeje a abertura, preserve o sentido das falas e use cortes e efeitos a serviço da história.
-3. Acrescente legendas revisadas, legíveis e afastadas das bordas e dos controles das plataformas. Esta versão não transcreve nem cria legendas automaticamente.
-4. Normalize se necessário, gere a folha, assista e escute o vídeo completo. Verifique sincronização, cortes, textos, privacidade e qualidade em uma tela pequena. A folha não substitui essa revisão.
-5. Exporte uma cópia adequada ao destino e confira o arquivo exportado. Veja [guia de revisão](docs/revisao.md).
+The shell installer uses Homebrew on macOS or apt with sudo on supported Linux systems to install FFmpeg if missing. Install Python 3.10+, its venv support and the appropriate package manager first. Other Linux distributions can install FFmpeg and FFprobe through their own package manager. If Intel Quick Sync is unavailable, video preparation falls back to CPU encoding. The installers have been tested on Windows; macOS and Linux execution needs verification.
 
-## Ferramentas adicionais
+Use .venv/Scripts/python.exe to run the scripts. Script names, options and messages are in Portuguese. See the [tutorial](docs/tutorial.en.md) for cutting and exporting a sample video. The [Portuguese guide](README.pt-BR.md) includes additional commands.
 
-```powershell
-# A pasta de entrada deve conter MP4 e ainda não ter resultados anteriores
-python ferramentas/analisar_referencia.py pasta_de_referencias --gerar-guia
-python ferramentas/prompt_cinema_json.py --teste
-python ferramentas/curvas_movimento.py
-python ferramentas/validar_srt.py exemplos/legenda.srt
-```
+## What is included
 
-A análise de referência amostra imagens e estima cortes, cores e variação visual; não transcreve nem identifica a intenção ou movimento real da câmera. As medições são aproximações que precisam de revisão humana. O exemplo de prompt descreve uma personagem fictícia e serve como ponto de partida, sem garantir consistência. Curvas Bézier são funções para uso em scripts; não criam movimento real em uma cena estática. O validador SRT verifica estrutura, ordem e sobreposições, mas não confere o texto, sincronia com a fala ou adequação visual.
+- Media preparation with Intel Quick Sync Video when available, otherwise libx264.
+- Two-pass loudness normalization, synthetic sound effects, contact sheets and SRT structural validation.
+- Reference-video sampling and a structured fictional cinema prompt.
+- Bundled brag-slim and kit-editing-coach skills, registered in this workspace for compatible agents, plus a continuity handoff pattern.
 
-Leia [fluxo de vídeo e IA local](docs/video-ia-local.md) para conhecer ferramentas opcionais e limitações de hardware. Nenhum modelo é incluído ou baixado automaticamente.
+These tools help with editing and review. The SRT checker does not verify speech timing. Audio normalization does not remove noise. The tools do not create captions or animate still images automatically. NPU acceleration is not automatic. The optional [local AI guide](docs/local-ai.en.md) describes model and hardware limitations.
 
-## Uso e publicação
+## License
 
-`saidas/` e formatos comuns de mídia são ignorados pelo Git, mas revise todos os arquivos antes de publicar: regras de exclusão não garantem privacidade e arquivos já rastreados precisam de atenção adicional. O código está sob MIT e os textos e modelos próprios sob CC BY 4.0; consulte [LICENSE.md](LICENSE.md). Dependências têm licenças próprias.
+Author-owned code uses MIT. Author-owned documentation and templates use CC BY 4.0. Third-party materials keep their own terms. See [LICENSE.md](LICENSE.md). The companion [writing kit](https://github.com/kaeldias/kit-de-escrita) provides briefs and scripts.

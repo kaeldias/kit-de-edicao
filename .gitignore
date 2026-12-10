@@ -6,6 +6,7 @@ __pycache__/
 !.env.example
 .teste-local/
 saidas/
+projeto-inicial/
 *.mp4
 *.mov
 *.mkv
@@ -14,3 +15,6 @@ saidas/
 *.m4a
 *.safetensors
 *.gguf
+
+/.agents/skills/
+/.claude/skills/

@@ -1,0 +1,70 @@
+param(
+    [switch]$Teste,
+    [switch]$PularSkills
+)
+
+$ErrorActionPreference = "Stop"
+$root = $PSScriptRoot
+$python = Get-Command python -ErrorAction SilentlyContinue
+if (-not $python) { throw "Python 3.10+ is required. Install it from python.org and enable PATH." }
+& $python.Source -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"
+if ($LASTEXITCODE -ne 0) { throw "Python 3.10+ is required." }
+
+$envPath = Join-Path $root ".venv"
+if (-not (Test-Path (Join-Path $envPath "Scripts\python.exe"))) {
+    & $python.Source -m venv $envPath
+    if ($LASTEXITCODE -ne 0) { throw "Could not create the Python virtual environment." }
+}
+$venvPython = Join-Path $envPath "Scripts\python.exe"
+& $venvPython -m pip install -r (Join-Path $root "requirements.txt")
+if ($LASTEXITCODE -ne 0) { throw "Python dependency installation failed." }
+
+if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw "FFmpeg and FFprobe are required. Install FFmpeg and add its bin directory to PATH." }
+    & winget install --id Gyan.FFmpeg --exact --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity
+    if ($LASTEXITCODE -ne 0) { throw "FFmpeg installation failed. Install it manually and retry." }
+    $env:Path = [Environment]::GetEnvironmentVariable("Path", "User") + ";" + [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + $env:Path
+    $links = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Links"
+    if (Test-Path $links) { $env:Path = "$links;$env:Path" }
+    if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
+        throw "FFmpeg was installed but is not on PATH in this session. Restart PowerShell and retry."
+    }
+}
+
+if (-not $PularSkills) {
+    $skillsInstaller = Join-Path $root "tools\install_skills.py"
+    if (-not (Test-Path $skillsInstaller)) { throw "Missing tools/install_skills.py. Restore the complete repository and retry." }
+    & $venvPython $skillsInstaller
+    if ($LASTEXITCODE -ne 0) { throw "Skills setup failed. Review the output and retry." }
+}
+
+$project = Join-Path $root "projeto-inicial"
+foreach ($folder in @("originais", "edicoes", "exportacoes")) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $project $folder) | Out-Null
+}
+$handoff = Join-Path $project "CONTINUAR.md"
+if (-not (Test-Path $handoff)) {
+    @"
+# Continuidade do projeto
+
+- Objetivo:
+- Versão aprovada e por quem:
+- O que preservar:
+- Próximo teste e resultado esperado:
+- Arquivos necessários:
+"@ | Set-Content -LiteralPath $handoff -Encoding UTF8
+}
+Write-Host "Installed. Project folder: $project"
+Write-Host "Follow docs/tutorial.pt-BR.md or docs/tutorial.en.md. Use .venv\Scripts\python.exe for the kit scripts."
+if ($Teste) {
+    $sample = Join-Path $root ("saidas\teste-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
+    New-Item -ItemType Directory -Path $sample | Out-Null
+    $clip = Join-Path $sample "exemplo.mp4"
+    & ffmpeg -loglevel error -f lavfi -i "testsrc2=size=360x640:rate=24:duration=4" -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=4" -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest $clip
+    if ($LASTEXITCODE -ne 0) { throw "Synthetic media creation failed." }
+    & $venvPython (Join-Path $root "ferramentas\preparar_midia_galaxy.py") $clip (Join-Path $sample "preparado.mp4")
+    if ($LASTEXITCODE -ne 0) { throw "Media preparation test failed." }
+    & $venvPython (Join-Path $root "ferramentas\validar_srt.py") (Join-Path $root "exemplos\legenda.srt")
+    if ($LASTEXITCODE -ne 0) { throw "Subtitle validation test failed." }
+    Write-Host "Synthetic test completed in $sample"
+}

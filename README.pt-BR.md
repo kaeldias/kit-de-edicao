@@ -1,0 +1,66 @@
+# Kit de edição local
+
+[English](README.md) · [Tutorial de edição do início à exportação](docs/tutorial.pt-BR.md) · [Skills e continuidade](docs/skills.pt-BR.md)
+
+## Instalação rápida
+
+Instale Python 3.10 ou mais recente e abra um terminal na pasta do repositório. No Windows, execute:
+
+    powershell -ExecutionPolicy Bypass -File ./instalar.ps1 -Teste
+
+No macOS ou Linux, execute:
+
+    bash instalar.sh --test
+
+O instalador cria um ambiente Python isolado, instala os requisitos, registra as skills embarcadas no projeto e verifica o FFmpeg. Caso ele falte, usa winget no Windows, Homebrew no macOS ou apt com sudo em sistemas Linux compatíveis. Em outras distribuições, instale FFmpeg e FFprobe pelo gerenciador do sistema. O Python e seu suporte a venv devem estar disponíveis. O teste cria um vídeo sintético em saidas. A instalação foi testada no Windows. macOS e Linux ainda precisam de teste.
+
+Use .venv/Scripts/python.exe no Windows ou .venv/bin/python no macOS/Linux para executar as ferramentas. Se Intel QSV estiver indisponível, o preparo usa codificação por CPU.
+
+Ferramentas para preparar vídeos, normalizar o áudio, gerar efeitos sonoros e revisar o resultado. Os comandos rodam localmente; arquivos pessoais não precisam ser enviados a serviços externos.
+
+## Requisitos
+
+- Python 3.10 ou posterior e FFmpeg/FFprobe disponíveis no PATH. Para HDR, o FFmpeg precisa dos filtros `zscale` e `tonemap`.
+- Instale as dependências na pasta do projeto: `python -m pip install -r requirements.txt`. A instalação busca pacotes na internet; não inclui modelos de IA.
+- O preparo tenta Intel Quick Sync Video (QSV) depois de testá-lo; se indisponível, usa `libx264`. Outros recursos da GPU e NPU não são utilizados automaticamente.
+
+## Experimente sem arquivos pessoais
+
+No terminal, na pasta do kit, crie um vídeo sintético e rode:
+
+```powershell
+mkdir saidas
+ffmpeg -f lavfi -i testsrc2=size=360x640:rate=24:duration=4 -f lavfi -i sine=frequency=440:sample_rate=48000:duration=4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest saidas/exemplo.mp4
+python ferramentas/preparar_midia_galaxy.py saidas/exemplo.mp4 saidas/preparado.mp4
+python ferramentas/normalizar_audio_2passos.py saidas/preparado.mp4 saidas/normalizado.mp4
+python ferramentas/folha_revisao.py saidas/normalizado.mp4 saidas/revisao --passo 1
+python ferramentas/gerar_sfx.py saidas/efeitos
+```
+
+As ferramentas exigem destinos novos. A folha reúne quadros com tempos e cria um formulário de revisão. Os efeitos são sintetizados localmente. A normalização define o volume, mas não remove ruído; escute e confira o áudio final, inclusive após compressão AAC. Para outros formatos e alvos: `python ferramentas/normalizar_audio_2passos.py --help`.
+
+## Fluxo de edição
+
+1. Mantenha os originais em uma pasta separada. Prepare cópias para edição; a conversão HDR para SDR deve ser conferida visualmente.
+2. Monte o vídeo em seu editor. Planeje a abertura, preserve o sentido das falas e use cortes e efeitos a serviço da história.
+3. Acrescente legendas revisadas, legíveis e afastadas das bordas e dos controles das plataformas. Esta versão não transcreve nem cria legendas automaticamente.
+4. Normalize se necessário, gere a folha, assista e escute o vídeo completo. Verifique sincronização, cortes, textos, privacidade e qualidade em uma tela pequena. A folha não substitui essa revisão.
+5. Exporte uma cópia adequada ao destino e confira o arquivo exportado. Veja [guia de revisão](docs/revisao.md).
+
+## Ferramentas adicionais
+
+```powershell
+# A pasta de entrada deve conter MP4 e ainda não ter resultados anteriores
+python ferramentas/analisar_referencia.py pasta_de_referencias --gerar-guia
+python ferramentas/prompt_cinema_json.py --teste
+python ferramentas/curvas_movimento.py
+python ferramentas/validar_srt.py exemplos/legenda.srt
+```
+
+A análise de referência amostra imagens e estima cortes, cores e variação visual; não transcreve nem identifica a intenção ou movimento real da câmera. As medições são aproximações que precisam de revisão humana. O exemplo de prompt descreve uma personagem fictícia e serve como ponto de partida, sem garantir consistência. Curvas Bézier são funções para uso em scripts; não criam movimento real em uma cena estática. O validador SRT verifica estrutura, ordem e sobreposições, mas não confere o texto, sincronia com a fala ou adequação visual.
+
+Leia [fluxo de vídeo e IA local](docs/video-ia-local.md) para conhecer ferramentas opcionais e limitações de hardware. Nenhum modelo é incluído ou baixado automaticamente.
+
+## Uso e publicação
+
+`saidas/` e formatos comuns de mídia são ignorados pelo Git, mas revise todos os arquivos antes de publicar: regras de exclusão não garantem privacidade e arquivos já rastreados precisam de atenção adicional. O código está sob MIT e os textos e modelos próprios sob CC BY 4.0; consulte [LICENSE.md](LICENSE.md). Dependências têm licenças próprias.
