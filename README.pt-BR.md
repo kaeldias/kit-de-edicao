@@ -2,6 +2,12 @@
 
 [Baixar ZIP](https://github.com/kaeldias/kit-de-edicao/archive/refs/heads/main.zip) · [Testes de instalação](https://github.com/kaeldias/kit-de-edicao/actions/workflows/install.yml) · [Continuidade entre IAs](AGENTS.md)
 
+## O Soldado Desarmado · Da cena ao corte
+
+![Abertura animada do episódio, com Desmond no alojamento e um close de sua reação](exemplos/soldado-desarmado/abertura.gif)
+
+“Tá vendo aquele cara quase levando uma bota na cara? É, esse sou eu.” Na abertura de Sael Dias, vemos Desmond de fora antes de descobrir que é ele quem conta a história. Repare no corte para o rosto e em como a expressão muda enquanto a pergunta ainda está na tela. Trecho sem som da Parte 1, com as legendas da montagem original.
+
 Primeira vez aqui? Extraia o ZIP, abra o terminal na pasta extraída e execute o instalador abaixo para seu sistema.
 
 **Prefere instalar pelo chat?** Extraia o ZIP, abra a pasta inteira no seu assistente e cole: “Leia o README.pt-BR.md desta pasta, execute o instalador adequado ao meu sistema e me guie no primeiro exercício.” Se o aplicativo pedir permissão para usar o terminal, confira o comando exibido.

@@ -23,14 +23,18 @@ def main():
         if processo.returncode:
             resultados.append({"arquivo": arquivo.name, "erro": processo.stderr.strip()})
             continue
-        dados = json.loads(processo.stdout)
-        video = next((s for s in dados["streams"] if s["codec_type"] == "video"), {})
-        audio = next((s for s in dados["streams"] if s["codec_type"] == "audio"), None)
+        try:
+            dados = json.loads(processo.stdout)
+        except json.JSONDecodeError:
+            resultados.append({"arquivo": arquivo.name, "erro": "ffprobe devolveu JSON inválido"})
+            continue
+        video = next((s for s in dados.get("streams", []) if s["codec_type"] == "video"), {})
+        audio = next((s for s in dados.get("streams", []) if s["codec_type"] == "audio"), None)
         resultados.append({
             "arquivo": arquivo.name, "duracao": dados.get("format", {}).get("duration"),
             "largura": video.get("width"), "altura": video.get("height"),
-            "rotacao": next((s["rotation"] for s in video.get("side_data_list", []) if "rotation" in s),
-                            video.get("tags", {}).get("rotate", 0)),
+            "rotacao": next((s["rotation"] for s in (video.get("side_data_list") or []) if "rotation" in s),
+                            (video.get("tags") or {}).get("rotate", 0)),
             "fps": video.get("avg_frame_rate"), "audio": bool(audio),
             "codec_video": video.get("codec_name"), "transferencia": video.get("color_transfer"),
         })

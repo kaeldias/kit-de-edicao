@@ -31,7 +31,7 @@ def command(task):
         for manager in ("apt-get", "dnf"):
             if shutil.which(manager):
                 prefix = [] if os.geteuid() == 0 else ["sudo"]
-                return prefix + [manager, "install", linux]
+                return prefix + [manager, "install", "-y", linux]
     raise ValueError("Use your system package manager / Use o gerenciador do sistema: " + linux)
 
 
@@ -42,10 +42,16 @@ def main():
     args = parser.parse_args()
     try:
         cmd = command(args.task)
-        display = subprocess.list2cmdline(cmd) if platform.system() == "Windows" else shlex.join(cmd)
-        print(display, flush=True)
+        cmds = [cmd]
+        if "apt-get" in cmd:
+            # O índice local de pacotes pode estar desatualizado num sistema novo.
+            cmds.insert(0, cmd[:cmd.index("apt-get")] + ["apt-get", "update"])
+        for c in cmds:
+            display = subprocess.list2cmdline(c) if platform.system() == "Windows" else shlex.join(c)
+            print(display, flush=True)
         if args.install:
-            subprocess.run(cmd, check=True)
+            for c in cmds:
+                subprocess.run(c, check=True)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"{exc}\n")
 

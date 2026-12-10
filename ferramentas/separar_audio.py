@@ -1,5 +1,6 @@
 """Separa voz e acompanhamento com Demucs na CPU, em uma nova pasta de saída."""
 import argparse
+import importlib.util
 import shutil
 import subprocess
 import sys
@@ -16,13 +17,18 @@ def main():
         parser.error("arquivo de entrada não encontrado")
     if args.saida.exists():
         parser.error("escolha uma pasta de saída que ainda não exista")
+    if importlib.util.find_spec("demucs") is None:
+        parser.error("Falta instalar Demucs: python -m pip install demucs")
     with tempfile.TemporaryDirectory(prefix="kit-demucs-") as folder:
         temp = Path(folder)
         audio = temp / "entrada.wav"
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(args.entrada), "-vn", "-ac", "2",
                         "-ar", "44100", str(audio)], check=True)
-        subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-d", "cpu",
-                        "-o", str(temp / "out"), str(audio)], check=True)
+        try:
+            subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-d", "cpu",
+                            "-o", str(temp / "out"), str(audio)], check=True)
+        except subprocess.CalledProcessError:
+            parser.error("Demucs falhou; confira a instalação com python -m pip install demucs")
         stems = list((temp / "out").glob("*/entrada"))
         if len(stems) != 1:
             raise RuntimeError("Demucs não produziu as faixas esperadas")

@@ -1,6 +1,7 @@
 """Estima a frequência fundamental por trechos de áudio. Uso: medir_tom.py áudio [segundos]."""
 import argparse
 import subprocess
+from pathlib import Path
 
 import numpy as np
 
@@ -31,9 +32,14 @@ def main():
     args = parser.parse_args()
     if args.segundos <= 0:
         parser.error("segundos deve ser positivo")
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", args.audio,
-                          "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
-                         capture_output=True, check=True).stdout
+    if not Path(args.audio).is_file():
+        parser.error(f"Arquivo de áudio não encontrado: {args.audio}")
+    try:
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", args.audio,
+                              "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                             capture_output=True, check=True).stdout
+    except subprocess.CalledProcessError:
+        parser.error(f"Não foi possível decodificar {args.audio}; confira se é um áudio válido.")
     samples = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
     print([(start // SR, tom(samples[start:start + args.segundos * SR]))
            for start in range(0, len(samples), args.segundos * SR)])

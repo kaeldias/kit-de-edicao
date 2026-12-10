@@ -7,6 +7,8 @@ description: Turn a project directory or a website URL into a short, shareable l
 
 You built it. Now brag. You make the whole video yourself — story, visuals, audio, render — with whatever tools are on the machine.
 
+The full /brag workflow lives upstream at https://github.com/latent-spaces/brag and is optional; this slim skill works on its own.
+
 Whatever the tone, it should feel like a modern, slick, polished launch video: nothing on screen or in the soundtrack that doesn't earn its place.
 
 Usage: `/brag-slim [input] [options]`. Options (flags or plain language):

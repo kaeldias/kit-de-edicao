@@ -3,7 +3,7 @@
 Uso: python -X utf8 folha_revisao.py video.mp4 [pasta_saida] [--passo 1.0]
 Grava abertura.jpg (primeiros 3 s, a cada 0,25 s), folha_NN.jpg (vídeo todo) e notas.json (rubrica em branco).
 Depois: olhar as folhas, dar nota de 0 a 10 em cada item de notas.json, corrigir o que ficar abaixo de 7
-(no máximo 3 voltas). Ver RUBRICA-DE-REVISAO.md.
+(no máximo 3 voltas). Ver docs/revisao.md; os 9 itens e as notas ficam em notas.json.
 """
 import argparse
 import io
@@ -58,10 +58,15 @@ def main():
     saida = Path(a.saida) if a.saida else v.with_name(v.stem + "_revisao")
     if a.passo <= 0:
         ap.error("--passo deve ser positivo")
+    if not v.is_file():
+        ap.error(f"Vídeo não encontrado: {v}")
+    try:
+        dur = duracao(v)
+    except subprocess.CalledProcessError:
+        ap.error(f"Não foi possível ler a duração de {v}; confira se é um vídeo válido.")
     if saida.exists():
         ap.error("Escolha uma pasta de saída que ainda não exista")
     saida.mkdir(parents=True)
-    dur = duracao(v)
     folha(v, [k * 0.25 for k in range(12) if k * 0.25 < dur], saida / "abertura.jpg", 6, 270)
     tempos, t = [], 0.0
     while t < dur - 0.05:

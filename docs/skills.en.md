@@ -6,6 +6,8 @@ Print a structured prompt featuring a fictional character:
 
     .venv/Scripts/python.exe ferramentas/prompt_cinema_json.py --teste
 
+On macOS or Linux, use `.venv/bin/python ferramentas/prompt_cinema_json.py --teste`.
+
 Describe action, framing, movement and continuity. Compare results with the same reference before changing several variables.
 
 Maintain a project note so Claude, Codex or another agent can continue. This example is fictional:

@@ -91,7 +91,6 @@ def _escrever_guia(pasta: Path, res: dict) -> Path:
     movs = [x["movimento_camera"] for x in itens]
     sombras = [x["sombra_hex"] for x in itens if x.get("sombra_hex")]
     paleta = Counter(c for x in itens for c in x.get("paleta_hex", []))
-    pps = [x["palavras_por_seg"] for x in itens if x.get("palavras_por_seg") is not None]
     classes = Counter(x["classe_movimento"] for x in itens)
 
     guia = [
@@ -105,8 +104,6 @@ def _escrever_guia(pasta: Path, res: dict) -> Path:
         f"- **Cor real das sombras:** {', '.join(f'`{s}`' for s in dict.fromkeys(sombras))}",
         f"- **Paleta dominante (Top 5):** {', '.join(f'`{c}`' for c, _ in paleta.most_common(5))}",
     ]
-    if pps:
-        guia.append(f"- **Cadência da fala:** mediana {statistics.median(pps):.2f} palavras/s ({round(statistics.median(pps) * 60)} palavras/min)")
     guia.append("\n## Detalhe por Vídeo\n")
     for nome, d in res.items():
         guia.append(
@@ -119,9 +116,16 @@ def _escrever_guia(pasta: Path, res: dict) -> Path:
 
 
 def analisar_pasta(pasta: Path, gerar_guia: bool = False) -> dict:
-    videos = sorted(pasta.glob("*.mp4"))
+    if not pasta.is_dir():
+        raise FileNotFoundError(f"Pasta não encontrada: {pasta}")
+    videos = sorted(p for p in pasta.iterdir()
+                    if p.is_file() and p.suffix.lower() in {".mp4", ".mov", ".mkv"})
     if not videos:
-        raise FileNotFoundError(f"Nenhum .mp4 encontrado em {pasta}")
+        raise FileNotFoundError(f"Nenhum vídeo (.mp4, .mov, .mkv) encontrado em {pasta}")
+    ignorados = sorted(p.name for p in pasta.iterdir()
+                       if p.is_file() and p.suffix.lower() in {".avi", ".webm", ".m4v", ".flv", ".wmv"})
+    if ignorados:
+        print(f"Aviso: ignorados (formatos não analisados): {', '.join(ignorados)}")
 
     destinos = [pasta / "analise.json"] + [pasta / f"{v.stem}_quadros.jpg" for v in videos]
     if gerar_guia:
@@ -161,20 +165,12 @@ def analisar_pasta(pasta: Path, gerar_guia: bool = False) -> dict:
             check=True,
         )
 
-        palavras_min = None
-        palavras_seg = None
-        gancho = ""
-        final = ""
         res[v.name] = dict(
             duracao=round(dur, 1),
             cortes=len(cortes),
             seg_por_plano=round(dur / max(1, len(cortes) + 1), 2),
             primeiro_corte=round(cortes[0], 2) if cortes else None,
             lufs=float(lufs[-1]) if lufs else None,
-            palavras_por_min=palavras_min,
-            palavras_por_seg=palavras_seg,
-            gancho=gancho,
-            final=final,
             **vis,
         )
         print(v.name, json.dumps(res[v.name], ensure_ascii=False), flush=True)
@@ -188,7 +184,7 @@ def analisar_pasta(pasta: Path, gerar_guia: bool = False) -> dict:
 
 def main():
     ap = argparse.ArgumentParser(description="Analisa vídeos de referência por amostragem.")
-    ap.add_argument("pasta", type=Path, help="Pasta contendo arquivos .mp4")
+    ap.add_argument("pasta", type=Path, help="Pasta contendo vídeos (.mp4, .mov, .mkv)")
     ap.add_argument("--gerar-guia", action="store_true", help="Gera <pasta>/guia_estilo_medido.md com métricas numéricas")
     args = ap.parse_args()
     analisar_pasta(args.pasta, gerar_guia=args.gerar_guia)

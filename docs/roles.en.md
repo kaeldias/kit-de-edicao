@@ -17,4 +17,4 @@ One assistant can take each role. Start with the user's task and use the matchin
 | Diagnose a problem | Reproduce the issue on a small sample, identify the system, component and error, and test the CPU route when needed. |
 | Resume in another assistant | Record the approved version, relative files, last test, unresolved decision and next action in CONTINUAR.md. The next assistant starts there. |
 
-**Script example.** A video about a community book drive might open with a volunteer sorting books and saying, “We had ten minutes left and the box was still full.” Cut to the first family arriving. Use the participant's own words and replace any sample dialogue with what actually happened.
+**Script example.** A video about a mutirão (community work day) might open with a volunteer sorting books and saying, “We had ten minutes left and the box was still full.” Cut to the first family arriving. Use the participant's own words and replace any sample dialogue with what actually happened.

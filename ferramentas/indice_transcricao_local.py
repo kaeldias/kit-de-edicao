@@ -10,14 +10,28 @@ def main():
     p.add_argument("transcricao", type=Path)
     p.add_argument("--contexto")
     args = p.parse_args()
-    dados = args.transcricao.read_bytes()
-    fonte = hashlib.sha256(dados).hexdigest()[:12]
+    try:
+        brutos = args.transcricao.read_bytes()
+    except OSError as e:
+        p.error(f"Não foi possível ler a transcrição: {e}")
+    try:
+        dados = json.loads(brutos.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        p.error(f"Não foi possível ler a transcrição JSON: {e}")
+    if not isinstance(dados, list):
+        p.error("A transcrição precisa ser uma lista de segmentos.")
+    fonte = hashlib.sha256(brutos).hexdigest()[:12]
     linhas = []
-    for i, s in enumerate(json.loads(dados.decode("utf-8-sig")), 1):
-        a, b = float(s["start"]), float(s["end"])
+    for i, s in enumerate(dados, 1):
+        if not isinstance(s, dict) or not all(k in s for k in ("start", "end", "text")):
+            p.error(f"Segmento {i} precisa ter start, end e text.")
+        try:
+            a, b = float(s["start"]), float(s["end"])
+        except (TypeError, ValueError):
+            p.error(f"Intervalo inválido no segmento {i}")
         if not (math.isfinite(a) and math.isfinite(b) and 0 <= a <= b):
             p.error(f"Intervalo inválido no segmento {i}")
-        linhas.append((f"{fonte}-{i:04d}", a, b, s["text"].strip()))
+        linhas.append((f"{fonte}-{i:04d}", a, b, str(s["text"]).strip()))
     if args.contexto:
         ids = [r[0] for r in linhas]
         if args.contexto not in ids:

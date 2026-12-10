@@ -4,7 +4,7 @@ The examples use `python` from the virtual environment created by the installer.
 
 ## Image sheets
 
-`python ferramentas/juntar_quadros.py sheet.jpg image1.jpg image2.jpg --colunas 2 --altura 480` creates a grid at a new output path. Pillow is installed with the kit. Use `ferramentas/folha_revisao.py` to inspect frames across a video.
+`python ferramentas/juntar_quadros.py sheet.jpg image1.jpg image2.jpg --colunas 2 --altura 480` creates a grid; the first argument is the output file, which must be new. Pillow is installed with the kit. Use `ferramentas/folha_revisao.py` to inspect frames across a video.
 
 ## Voice pitch
 

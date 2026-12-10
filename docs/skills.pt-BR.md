@@ -6,6 +6,8 @@ O comando a seguir mostra um prompt estruturado com personagem fictícia:
 
     .venv/Scripts/python.exe ferramentas/prompt_cinema_json.py --teste
 
+No macOS ou Linux, use `.venv/bin/python ferramentas/prompt_cinema_json.py --teste`.
+
 Descreva ação, enquadramento, movimento e continuidade. Compare resultados com a mesma referência antes de mudar várias condições.
 
 Para passar o trabalho ao Claude, Codex ou outra IA, mantenha uma nota de continuidade no projeto. Exemplo fictício:

@@ -1,4 +1,8 @@
-"""Transcreve com OpenVINO GenAI a partir de um modelo já baixado."""
+"""Transcreve com OpenVINO GenAI a partir de um modelo já baixado.
+
+A saída traz "words": [] em cada segmento (sem tempos por palavra) e não serve
+para notas_gravacao.py; use transcrever.py quando precisar de palavras com tempos.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -21,11 +25,16 @@ def main():
         import openvino_genai as ov_genai
     except ImportError:
         parser.exit(1, "Instale openvino-genai e numpy no ambiente Python.\n")
-    raw = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(args.entrada), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
-        capture_output=True, check=True,
-    ).stdout
+    try:
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(args.entrada), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+            capture_output=True, check=True,
+        ).stdout
+    except subprocess.CalledProcessError:
+        parser.error(f"Não foi possível decodificar {args.entrada}; confira se é uma mídia válida.")
     pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    if pcm.size == 0:
+        parser.error(f"Nenhum áudio decodificado de {args.entrada}.")
     pipe = ov_genai.WhisperPipeline(str(args.modelo), args.dispositivo)
     config = pipe.get_generation_config()
     config.language = f"<|{args.idioma}|>"

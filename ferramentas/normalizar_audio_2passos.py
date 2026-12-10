@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 
 def rodar(cmd):
@@ -40,7 +41,8 @@ def main():
     filtro = base + "".join(f":{k}={m[v]}" for k, v in campos.items()) + ":linear=true:print_format=json"
     cmd = ["ffmpeg", "-n", "-hide_banner", "-nostats", "-i", str(a.entrada)]
     if a.saida.suffix.lower() == ".mp4":
-        cmd += ["-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy"]
+        # "?" porque a entrada pode ser só áudio, sem fluxo de vídeo.
+        cmd += ["-map", "0:v:0?", "-map", "0:a:0", "-c:v", "copy"]
     else:
         cmd += ["-map", "0:a:0", "-vn"]
     cmd += ["-af", filtro, "-ar", "48000"]
@@ -54,8 +56,12 @@ def main():
     final = re.findall(r'\{\s*"input_i".*?\}', log_final, re.S)
     print(json.dumps({"saida": str(a.saida), "alvo_lufs": a.lufs,
                       "medicao": json.loads(final[-1]) if final else None}, ensure_ascii=False, indent=2))
-    # O AAC pode alterar o pico: conferir o arquivo exportado com qc_video.py.
+    # O AAC pode alterar o pico: conferir o arquivo exportado com folha_revisao.py.
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except RuntimeError as e:
+        print(f"Erro: {e}", file=sys.stderr)
+        raise SystemExit(1)

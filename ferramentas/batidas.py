@@ -4,7 +4,10 @@ import json
 import subprocess
 from pathlib import Path
 
-import librosa
+try:
+    import librosa
+except ImportError:
+    raise SystemExit("Falta instalar librosa: python -m pip install librosa")
 import numpy as np
 
 SR = 22050

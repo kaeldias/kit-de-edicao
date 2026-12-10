@@ -16,6 +16,9 @@ def main():
         parser.error("colunas e altura devem ser positivas")
     if args.saida.exists():
         parser.error("escolha um arquivo de saída que ainda não exista")
+    for path in args.fotos:
+        if not path.is_file():
+            parser.error(f"Imagem não encontrada: {path}")
     images = []
     for path in args.fotos:
         with Image.open(path) as image:

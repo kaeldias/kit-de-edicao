@@ -5,6 +5,7 @@ Sem o "fim da nota", o recado vai até uma pausa de 2 s. O trecho do recado deve
 
 Uso: python -X utf8 notas_gravacao.py transcricao.json [saida.json] [--inicio "nota de edição"] [--fim "fim da nota"]
 A transcrição é a saída do transcrever.py (segmentos com words [{w, s, e}]).
+A saída de transcrever_openvino.py não traz words com tempos; use transcrever.py.
 """
 import argparse
 import json
@@ -61,7 +62,22 @@ def main():
     a = ap.parse_args()
     if not a.inicio.strip() or not a.fim.strip():
         ap.error('Informe marcadores de início e fim com palavras.')
-    dados = json.loads(Path(a.transcricao).read_text(encoding="utf-8-sig"))
+    if a.saida and Path(a.saida).exists():
+        ap.error("Escolha um arquivo de saída que ainda não exista.")
+    try:
+        dados = json.loads(Path(a.transcricao).read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError) as e:
+        ap.error(f"Não foi possível ler a transcrição JSON: {e}")
+    if not isinstance(dados, list):
+        ap.error("A transcrição precisa ser uma lista de segmentos.")
+    for i, s in enumerate(dados, 1):
+        if not isinstance(s, dict):
+            ap.error(f"Segmento {i} precisa ser um objeto com words.")
+        for w in s.get("words", []):
+            if not isinstance(w, dict) or not all(k in w for k in ("w", "s", "e")):
+                ap.error(f"Segmento {i} tem palavra sem w, s ou e.")
+    if not any(s.get("words") for s in dados):
+        print("Aviso: a transcrição não tem palavras com tempos (campo words vazio); nenhum recado pode ser encontrado.")
     r = notas(dados, a.inicio, a.fim)
     for n in r:
         aviso = "" if n["fechado_com_fim_da_nota"] else "  [sem 'fim da nota': conferir o corte]"

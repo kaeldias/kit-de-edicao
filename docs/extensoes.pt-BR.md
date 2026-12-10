@@ -4,7 +4,7 @@ Os exemplos usam `python` do ambiente virtual criado pelo instalador. No Windows
 
 ## Folhas de imagens
 
-`python ferramentas/juntar_quadros.py grade.jpg foto1.jpg foto2.jpg --colunas 2 --altura 480` cria uma grade. A saída precisa ter um nome novo. Pillow já faz parte da instalação. Para examinar um vídeo ao longo do tempo, use `ferramentas/folha_revisao.py`.
+`python ferramentas/juntar_quadros.py grade.jpg foto1.jpg foto2.jpg --colunas 2 --altura 480` cria uma grade; o primeiro argumento é o arquivo de saída, que precisa ter um nome novo. Pillow já faz parte da instalação. Para examinar um vídeo ao longo do tempo, use `ferramentas/folha_revisao.py`.
 
 ## Tom de voz
 

@@ -12,4 +12,4 @@ No macOS e no Linux, use os mesmos comandos no terminal, substituindo .venv/Scri
 
 O corte mantém os segundos 0–1 e 2–4. O FFmpeg junta áudio e vídeo e os codifica novamente. O arquivo final tem áudio normalizado. Assista e escute, sobretudo no corte. Consulte o [guia de revisão](revisao.md). Crie e revise legendas no editor e use o validador SRT para encontrar erros estruturais.
 
-Na sua gravação, trabalhe com uma cópia e ajuste os tempos após rever a ação. Confira cada exportação na plataforma de destino. Registre as decisões na [nota de continuidade](skills.pt-BR.md) para outra IA continuar.
+Na sua gravação, trabalhe com uma cópia e ajuste os tempos após rever a ação. Confira cada exportação na plataforma de destino. Registre as decisões na [nota de continuidade](skills.pt-BR.md) para outra IA continuar. Veja um exemplo pronto deste fluxo: a abertura de O Soldado Desarmado no [guia em português](../README.pt-BR.md).

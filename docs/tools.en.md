@@ -14,6 +14,10 @@ After installation, open a terminal in the kit directory. Replace `PYTHON` with 
 | Validate subtitles | `PYTHON ferramentas/validar_srt.py subtitles.srt` | Included. Checks SRT structure and timing. Compare text and synchronization against speech. |
 | Review an edit | `PYTHON ferramentas/folha_revisao.py video.mp4 review` | Included. Produces timestamped frames and a review form. Watch and listen to the full export too. |
 | Plan shots | `PYTHON ferramentas/prompt_cinema_json.py --teste` | Included. Prompt template for characters, framing and continuity. |
+| Detect music beats | `PYTHON ferramentas/batidas.py music.mp3 beats.json` | Optional. Install `PYTHON -m pip install librosa`. See [audio tools](extensoes.en.md). |
+| Measure voice pitch | `PYTHON ferramentas/medir_tom.py speech.wav 10` | Included. Estimates the median fundamental frequency per segment. See [audio tools](extensoes.en.md). |
+| Build a frame grid | `PYTHON ferramentas/juntar_quadros.py sheet.jpg image1.jpg image2.jpg --colunas 2 --altura 480` | Included. The first argument is the new output file. See [audio tools](extensoes.en.md). |
+| Separate voice and accompaniment | `PYTHON ferramentas/separar_audio.py input.mp4 separated-audio` | Optional. Install `PYTHON -m pip install demucs`. See [audio tools](extensoes.en.md). |
 | Hand off to another AI | Copy `docs/handoff-template.md` into the project and record decisions and next steps. | Included. The installer creates `projeto-inicial/CONTINUAR.md`. |
 | Learn editing | [Tutorial](tutorial.en.md), [review](review.en.md) and [skills](skills.en.md) | Included. The tutorial walks through a first video. |
 

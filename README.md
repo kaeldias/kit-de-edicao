@@ -43,7 +43,42 @@ On macOS or Linux, run the equivalent command:
 
 The installers try to install missing Python 3.10+, venv support and FFmpeg with winget, Homebrew, apt or dnf. Follow their prompts and system instructions. Other systems need these dependencies installed separately. Video preparation tests hardware encoding and can fall back to CPU encoding. See the installation checks linked above for the latest run on all three platforms.
 
-Use .venv/Scripts/python.exe on Windows or .venv/bin/python on macOS and Linux. To export entirely on the CPU, run the environment’s Python with `ferramentas/preparar_midia.py input.mp4 output.mp4 --cpu`. Script names, options and messages are in Portuguese. See the [tutorial](docs/tutorial.en.md) for cutting and exporting a sample video. The [Portuguese guide](README.pt-BR.md) includes additional commands.
+Use .venv/Scripts/python.exe on Windows or .venv/bin/python on macOS and Linux. To export entirely on the CPU, run the environment’s Python with `ferramentas/preparar_midia.py input.mp4 output.mp4 --cpu`. Script names, options and messages are in Portuguese. See the [tutorial](docs/tutorial.en.md) for cutting and exporting a sample video.
+
+## Requirements
+
+- Python 3.10 or newer and FFmpeg/FFprobe available on PATH. For HDR, FFmpeg needs the `zscale` and `tonemap` filters.
+- Install dependencies in the project folder: `python -m pip install -r requirements.txt`. Installation downloads packages from the internet; it does not include AI models.
+- Preparation tests the available encoders and falls back to the CPU when needed. The installer also checks for an NPU.
+
+## Try without personal files
+
+In a terminal, in the kit folder, create a synthetic video and run:
+
+```powershell
+mkdir saidas
+ffmpeg -f lavfi -i testsrc2=size=360x640:rate=24:duration=4 -f lavfi -i sine=frequency=440:sample_rate=48000:duration=4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest saidas/exemplo.mp4
+python ferramentas/preparar_midia.py saidas/exemplo.mp4 saidas/preparado.mp4
+python ferramentas/normalizar_audio_2passos.py saidas/preparado.mp4 saidas/normalizado.mp4
+python ferramentas/folha_revisao.py saidas/normalizado.mp4 saidas/revisao --passo 1
+python ferramentas/gerar_sfx.py saidas/efeitos
+```
+
+The tools require new destinations. The review sheet gathers frames with timestamps and creates a review form. Effects are synthesized locally. Normalization sets the volume but does not remove noise; listen and check the final audio, including after AAC compression. For other formats and targets: `python ferramentas/normalizar_audio_2passos.py --help`.
+
+## Additional tools
+
+```powershell
+# The input folder must contain MP4 files and no previous results
+python ferramentas/analisar_referencia.py reference_folder --gerar-guia
+python ferramentas/prompt_cinema_json.py --teste
+python ferramentas/curvas_movimento.py
+python ferramentas/validar_srt.py exemplos/legenda.srt
+```
+
+Reference analysis samples frames and estimates cuts, colors and visual variation; it does not transcribe or identify the real intention or camera movement. Measurements are approximations that need human review. The prompt example describes a fictional character and works as a starting point, without guaranteeing consistency. Bézier curves are functions for use in scripts; they do not create real motion in a static scene. The SRT validator checks structure, order and overlaps, but does not check the text, sync with speech or visual fit.
+
+Read [local video and AI workflow](docs/video-ia-local.md) for optional tools and hardware limits. No model is included or downloaded automatically.
 
 ## What is included
 

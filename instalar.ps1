@@ -79,6 +79,7 @@ Write-Host "Follow docs/tutorial.pt-BR.md or docs/tutorial.en.md. Use .venv\Scri
 Write-Host "Open this folder in Codex, Claude Code, VS Code (Copilot) or Antigravity. Ask: Guide me through my first edit."
 Write-Host "Abra esta pasta na sua IA e diga: Me guie na primeira edicao. Guias: README.md / README.pt-BR.md."
 if ($Teste) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $root "saidas") | Out-Null
     $sample = Join-Path $root ("saidas\teste-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
     New-Item -ItemType Directory -Path $sample | Out-Null
     $clip = Join-Path $sample "exemplo.mp4"

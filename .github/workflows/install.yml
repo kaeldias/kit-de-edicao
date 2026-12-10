@@ -32,12 +32,13 @@ jobs:
       - name: Export H.264 using only the CPU
         shell: python
         run: |
-          import json, subprocess, sys, tempfile
+          import json, os, subprocess, sys, tempfile
           from pathlib import Path
+          venv = Path(".venv") / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
           with tempfile.TemporaryDirectory() as tmp:
               original, output = [str(Path(tmp, n)) for n in ("test.mp4", "out.mp4")]
               subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "color=s=128x96:d=1", "-c:v", "libx264", original], check=True)
-              subprocess.run([sys.executable, "ferramentas/preparar_midia.py", original, output, "--cpu"], check=True)
+              subprocess.run([str(venv), "ferramentas/preparar_midia.py", original, output, "--cpu"], check=True)
               result = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name", "-of", "json", output])
               assert json.loads(result)["streams"][0]["codec_name"] == "h264"
       - name: Turn a transcript into subtitles and validate it

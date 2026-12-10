@@ -168,14 +168,24 @@ def juntar_com_jl_cut(
     sobreposicao_audio_s: float = 0.30,
     flash_transicao: bool = True,
     executar: bool = True,
+    duracao_a: float | None = None,
 ) -> list[str]:
-    """Une dois clipes com J/L-cut (crossfade curto de áudio) e transição flash opcional no corte visual."""
+    """Une dois clipes com J/L-cut (crossfade curto de áudio) e transição flash opcional no corte visual.
+
+    A duração do primeiro clipe é lida com ffprobe, salvo quando duracao_a é informada;
+    com executar=False e duracao_a informado, nenhum arquivo é lido.
+    """
     dur_aud = max(0.05, float(sobreposicao_audio_s))
-    r_a = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clipe_a)],
-        capture_output=True, text=True, check=True,
-    )
-    dur_a = float(r_a.stdout.strip())
+    if duracao_a is None:
+        if not Path(clipe_a).is_file():
+            raise FileNotFoundError(f"Clipe não encontrado: {clipe_a}")
+        r_a = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clipe_a)],
+            capture_output=True, text=True, check=True,
+        )
+        dur_a = float(r_a.stdout.strip())
+    else:
+        dur_a = float(duracao_a)
     t_corte = max(0.1, dur_a - (0.14 if flash_transicao else 0.0))
     if flash_transicao:
         vf_expr = (

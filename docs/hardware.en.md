@@ -11,7 +11,7 @@ Run the installer in the [getting started guide](../README.md). It sets up Pytho
 
 **Drivers.** Add `-Drivers` on Windows to open Windows Update. Choose the appropriate driver under Advanced options → Optional updates. On macOS, `--drivers` opens Software Update. On Linux, it shows distribution guidance. Restart if requested, then rerun the installer to repeat the checks. [Microsoft](https://support.microsoft.com/en-gb/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers) · [Apple](https://support.apple.com/108382) · [Ubuntu](https://documentation.ubuntu.com/server/how-to/graphics/install-nvidia-drivers/) · [Intel NPU drivers](https://docs.openvino.ai/2026/openvino-workflow/running-inference/inference-devices-and-modes/npu-device.html)
 
-**Diagnostics.** Run the kit's Python with `ferramentas/hardware.py` to check the encoder or `tools/npu.py` to check inference. Discovery depends on what the OS exposes. If the download or inference check fails, basic editing remains available. Test each transcription, image or video model separately before using it in production.
+**Diagnostics.** Run the kit's Python with `ferramentas/hardware.py` to check the encoder or `tools/npu.py` to check inference. Discovery depends on what the OS exposes. If the download or inference check fails, basic editing remains available. The test confirms a small operation. Test each transcription, image or video model separately before using it in production.
 
 ## Install tools for your task
 
