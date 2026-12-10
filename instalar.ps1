@@ -74,7 +74,7 @@ if ($Teste) {
     $clip = Join-Path $sample "exemplo.mp4"
     & ffmpeg -loglevel error -f lavfi -i "testsrc2=size=360x640:rate=24:duration=4" -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=4" -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest $clip
     if ($LASTEXITCODE -ne 0) { throw "Synthetic media creation failed." }
-    & $venvPython (Join-Path $root "ferramentas\preparar_midia_galaxy.py") $clip (Join-Path $sample "preparado.mp4")
+    & $venvPython (Join-Path $root "ferramentas\preparar_midia.py") $clip (Join-Path $sample "preparado.mp4")
     if ($LASTEXITCODE -ne 0) { throw "Media preparation test failed." }
     & $venvPython (Join-Path $root "ferramentas\validar_srt.py") (Join-Path $root "exemplos\legenda.srt")
     if ($LASTEXITCODE -ne 0) { throw "Subtitle validation test failed." }

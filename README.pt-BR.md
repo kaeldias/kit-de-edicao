@@ -6,6 +6,8 @@ Primeira vez aqui? Extraia o ZIP, abra o terminal na pasta extraída e execute o
 
 [English](README.md) · [Tutorial de edição do início à exportação](docs/tutorial.pt-BR.md) · [Skills e continuidade](docs/skills.pt-BR.md)
 
+O kit funciona em computadores de diferentes marcas com Windows, macOS ou Linux. Para exportar em H.264, basta a CPU e uma versão do FFmpeg com libx264.
+
 ## Instalação rápida
 
 Abra um terminal na pasta do repositório. No Windows, execute:
@@ -20,7 +22,7 @@ O instalador cria um ambiente Python isolado, registra as skills embarcadas e te
 
 Também cria projeto-inicial com pastas para originais, edições e exportações, além de uma nota de continuidade entre IAs. A reinstalação preserva a nota e o trabalho existente. Essa pasta fica ignorada pelo Git.
 
-Use .venv/Scripts/python.exe no Windows ou .venv/bin/python no macOS/Linux para executar as ferramentas. Se Intel QSV estiver indisponível, o preparo usa codificação por CPU.
+Use .venv/Scripts/python.exe no Windows ou .venv/bin/python no macOS/Linux para executar as ferramentas. Para exportar diretamente pela CPU, execute `ferramentas/preparar_midia.py entrada.mp4 saida.mp4 --cpu` com o Python do ambiente.
 
 Ferramentas para preparar vídeos, normalizar o áudio, gerar efeitos sonoros e revisar o resultado. Os comandos rodam localmente; arquivos pessoais não precisam ser enviados a serviços externos.
 
@@ -37,7 +39,7 @@ No terminal, na pasta do kit, crie um vídeo sintético e rode:
 ```powershell
 mkdir saidas
 ffmpeg -f lavfi -i testsrc2=size=360x640:rate=24:duration=4 -f lavfi -i sine=frequency=440:sample_rate=48000:duration=4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest saidas/exemplo.mp4
-python ferramentas/preparar_midia_galaxy.py saidas/exemplo.mp4 saidas/preparado.mp4
+python ferramentas/preparar_midia.py saidas/exemplo.mp4 saidas/preparado.mp4
 python ferramentas/normalizar_audio_2passos.py saidas/preparado.mp4 saidas/normalizado.mp4
 python ferramentas/folha_revisao.py saidas/normalizado.mp4 saidas/revisao --passo 1
 python ferramentas/gerar_sfx.py saidas/efeitos

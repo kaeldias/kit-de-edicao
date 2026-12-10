@@ -57,7 +57,7 @@ if [ "$test_mode" -eq 1 ]; then
   mkdir -p saidas
   sample=$(mktemp -d saidas/teste-XXXXXXXX)
   ffmpeg -loglevel error -f lavfi -i 'testsrc2=size=360x640:rate=24:duration=4' -f lavfi -i 'sine=frequency=440:sample_rate=48000:duration=4' -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$sample/exemplo.mp4"
-  .venv/bin/python ferramentas/preparar_midia_galaxy.py "$sample/exemplo.mp4" "$sample/preparado.mp4"
+  .venv/bin/python ferramentas/preparar_midia.py "$sample/exemplo.mp4" "$sample/preparado.mp4"
   .venv/bin/python ferramentas/validar_srt.py exemplos/legenda.srt
   printf 'Synthetic test completed in %s\n' "$sample"
 fi

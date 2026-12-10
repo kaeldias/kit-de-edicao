@@ -4,11 +4,11 @@
 
 First time here? Extract the ZIP, open a terminal in the extracted folder, and run the installer below for your operating system.
 
-Prepare short videos with Python, FFmpeg, and optional AI-assisted workflows. This toolkit provides media preparation, audio loudness normalization, subtitle validation, reference analysis, and contact sheets. It was developed on Windows with Intel graphics and can fall back to CPU encoding.
+Prepare short videos with Python, FFmpeg, and optional AI-assisted workflows. This toolkit provides media preparation, audio loudness normalization, subtitle validation, reference analysis, and contact sheets. The core tools run on Windows, macOS and Linux with Python 3.10+ and FFmpeg/FFprobe. A CPU and an FFmpeg build with libx264 are sufficient for H.264 export.
 
 [Português brasileiro](README.pt-BR.md) · [Step-by-step tutorial](docs/tutorial.en.md) · [AI and skills](docs/skills.en.md) · [Review checklist](docs/review.en.md)
 
-## Start on Windows
+## Install on your computer
 
 Clone the repository, open PowerShell in its folder, and run:
 
@@ -24,7 +24,7 @@ On macOS or Linux, run the equivalent command:
 
 The installers try to install missing Python 3.10+, venv support and FFmpeg with winget, Homebrew, apt or dnf. Follow their prompts and system instructions. Other systems need these dependencies installed separately. If Intel Quick Sync is unavailable, video preparation falls back to CPU encoding. See the installation checks linked above for the latest run on all three platforms.
 
-Use .venv/Scripts/python.exe to run the scripts. Script names, options and messages are in Portuguese. See the [tutorial](docs/tutorial.en.md) for cutting and exporting a sample video. The [Portuguese guide](README.pt-BR.md) includes additional commands.
+Use .venv/Scripts/python.exe on Windows or .venv/bin/python on macOS and Linux. To export entirely on the CPU, run the environment’s Python with `ferramentas/preparar_midia.py input.mp4 output.mp4 --cpu`. Script names, options and messages are in Portuguese. See the [tutorial](docs/tutorial.en.md) for cutting and exporting a sample video. The [Portuguese guide](README.pt-BR.md) includes additional commands.
 
 ## What is included
 
