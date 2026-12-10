@@ -22,7 +22,7 @@ On macOS or Linux, run the equivalent command:
 
     bash instalar.sh --test
 
-The installers try to install missing Python 3.10+, venv support and FFmpeg with winget, Homebrew, apt or dnf. Follow their prompts and system instructions. Other systems need these dependencies installed separately. If Intel Quick Sync is unavailable, video preparation falls back to CPU encoding. The installers have been tested on Windows; macOS and Linux execution needs verification.
+The installers try to install missing Python 3.10+, venv support and FFmpeg with winget, Homebrew, apt or dnf. Follow their prompts and system instructions. Other systems need these dependencies installed separately. If Intel Quick Sync is unavailable, video preparation falls back to CPU encoding. See the installation checks linked above for the latest run on all three platforms.
 
 Use .venv/Scripts/python.exe to run the scripts. Script names, options and messages are in Portuguese. See the [tutorial](docs/tutorial.en.md) for cutting and exporting a sample video. The [Portuguese guide](README.pt-BR.md) includes additional commands.
 

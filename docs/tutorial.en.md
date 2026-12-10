@@ -1,6 +1,6 @@
 # Edit and export a short video
 
-Run the Windows installer described in the [README](../README.md). This example creates media without personal footage, removes the middle second, and exports a new MP4. Use PowerShell from the repository root. Choose a new directory if the example already exists.
+Run the installer for your operating system described in the [README](../README.md). This example creates media without personal footage, removes the middle second, and exports a new MP4. Use PowerShell from the repository root. Choose a new directory if the example already exists.
 
 On macOS and Linux, use the same commands in a terminal but replace .venv/Scripts/python.exe with .venv/bin/python and create the directory with mkdir -p saidas/tutorial. Both FFmpeg commands work with either shell.
 

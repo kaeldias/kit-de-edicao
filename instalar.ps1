@@ -64,15 +64,7 @@ foreach ($folder in @("originais", "edicoes", "exportacoes")) {
 }
 $handoff = Join-Path $project "CONTINUAR.md"
 if (-not (Test-Path $handoff)) {
-    @"
-# Continuidade do projeto
-
-- Objetivo:
-- Versão aprovada e por quem:
-- O que preservar:
-- Próximo teste e resultado esperado:
-- Arquivos necessários:
-"@ | Set-Content -LiteralPath $handoff -Encoding UTF8
+    [IO.File]::Copy((Join-Path $root "docs/handoff-template.md"), $handoff, $false)
 }
 Write-Host "Installed. Project folder: $project"
 Write-Host "Follow docs/tutorial.pt-BR.md or docs/tutorial.en.md. Use .venv\Scripts\python.exe for the kit scripts."

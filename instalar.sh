@@ -49,15 +49,7 @@ if [ "$skip_skills" -eq 0 ]; then
 fi
 mkdir -p projeto-inicial/originais projeto-inicial/edicoes projeto-inicial/exportacoes
 if [ ! -e projeto-inicial/CONTINUAR.md ]; then
-  cat > projeto-inicial/CONTINUAR.md <<'EOF'
-# Continuidade do projeto
-
-- Objetivo:
-- Versão aprovada e por quem:
-- O que preservar:
-- Próximo teste e resultado esperado:
-- Arquivos necessários:
-EOF
+  (set -C; cat docs/handoff-template.md > projeto-inicial/CONTINUAR.md)
 fi
 echo 'Installed. Project folder: projeto-inicial'
 echo 'Follow docs/tutorial.pt-BR.md or docs/tutorial.en.md. Use .venv/bin/python for the kit scripts.'

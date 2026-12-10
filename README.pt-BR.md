@@ -16,7 +16,7 @@ No macOS ou Linux, execute:
 
     bash instalar.sh --test
 
-O instalador cria um ambiente Python isolado, registra as skills embarcadas e tenta instalar Python, suporte a venv e FFmpeg quando faltam. Usa winget no Windows, Homebrew no macOS, apt ou dnf em sistemas Linux compatíveis. Em outros sistemas, instale os requisitos pelo gerenciador disponível. O teste cria um vídeo sintético em saidas. A instalação foi testada no Windows. macOS e Linux ainda precisam de teste.
+O instalador cria um ambiente Python isolado, registra as skills embarcadas e tenta instalar Python, suporte a venv e FFmpeg quando faltam. Usa winget no Windows, Homebrew no macOS, apt ou dnf em sistemas Linux compatíveis. Em outros sistemas, instale os requisitos pelo gerenciador disponível. O teste cria um vídeo sintético em saidas. Os testes de instalação no início deste guia mostram o resultado mais recente em cada sistema.
 
 Também cria projeto-inicial com pastas para originais, edições e exportações, além de uma nota de continuidade entre IAs. A reinstalação preserva a nota e o trabalho existente. Essa pasta fica ignorada pelo Git.
 
