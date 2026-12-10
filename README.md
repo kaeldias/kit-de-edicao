@@ -2,6 +2,12 @@
 
 [Download ZIP](https://github.com/kaeldias/kit-de-edicao/archive/refs/heads/main.zip) · [Installation checks](https://github.com/kaeldias/kit-de-edicao/actions/workflows/install.yml) · [AI handoff](AGENTS.md)
 
+## O Soldado Desarmado · From scene to cut
+
+![Animated opening showing Desmond in the barracks and a close-up of his reaction](exemplos/soldado-desarmado/abertura.gif)
+
+“See that guy about to get a boot in the face? Yeah, that’s me.” In Sael Dias’s opening, we see Desmond from the outside before we learn he is telling the story. Watch the cut to his face and how his expression changes while the question is still on screen. Silent excerpt from Part 1 with the original Portuguese captions.
+
 First time here? Extract the ZIP, open a terminal in the extracted folder, and run the installer below for your operating system.
 
 **Prefer to install from chat?** Extract the ZIP, open the entire folder in your assistant and paste: “Read this folder’s README.md, run the installer for my operating system, then guide me through my first exercise.” If the app asks for terminal access, review the command it displays.
