@@ -4,7 +4,10 @@ import platform
 import subprocess
 import webbrowser
 
-import codificador
+if __package__:
+    from . import codificador
+else:
+    import codificador
 
 
 def main():

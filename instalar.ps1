@@ -31,17 +31,6 @@ if (-not $python) {
     if (-not $python) { throw "Python was installed but is unavailable in this shell. Restart PowerShell and retry." }
 }
 
-$envPath = Join-Path $root ".venv"
-if (-not (Test-Path (Join-Path $envPath "Scripts\python.exe"))) {
-    & $python.Command @($python.Arguments) -m venv $envPath
-    if ($LASTEXITCODE -ne 0) { throw "Could not create the Python virtual environment." }
-}
-$venvPython = Join-Path $envPath "Scripts\python.exe"
-& $venvPython -m pip install -r (Join-Path $root "requirements.txt")
-if ($LASTEXITCODE -ne 0) { throw "Python dependency installation failed." }
-& $venvPython (Join-Path $root "tools\npu.py") --setup
-if ($LASTEXITCODE -ne 0) { Write-Warning "NPU setup failed; the kit can still run on CPU." }
-
 if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw "FFmpeg and FFprobe are required. Install FFmpeg and add its bin directory to PATH." }
     & winget install --id Gyan.FFmpeg --exact --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity
@@ -53,6 +42,17 @@ if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Comman
         throw "FFmpeg was installed but is not on PATH in this session. Restart PowerShell and retry."
     }
 }
+
+$envPath = Join-Path $root ".venv"
+if (-not (Test-Path (Join-Path $envPath "Scripts\python.exe"))) {
+    & $python.Command @($python.Arguments) -m venv $envPath
+    if ($LASTEXITCODE -ne 0) { throw "Could not create the Python virtual environment." }
+}
+$venvPython = Join-Path $envPath "Scripts\python.exe"
+& $venvPython -m pip install -r (Join-Path $root "requirements.txt")
+if ($LASTEXITCODE -ne 0) { throw "Python dependency installation failed." }
+& $venvPython (Join-Path $root "tools\npu.py") --setup
+if ($LASTEXITCODE -ne 0) { Write-Warning "NPU setup failed; the kit can still run on CPU." }
 
 $hardwareArgs = @()
 if ($Drivers) { $hardwareArgs += "--drivers" }

@@ -1,5 +1,8 @@
 """Compatibility entry point for earlier kit versions."""
-from preparar_midia import main, preparar
+if __package__:
+    from .preparar_midia import main, preparar
+else:
+    from preparar_midia import main, preparar
 
 
 if __name__ == "__main__":

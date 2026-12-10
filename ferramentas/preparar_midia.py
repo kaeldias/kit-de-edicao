@@ -6,7 +6,10 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-import codificador
+if __package__:
+    from . import codificador
+else:
+    import codificador
 
 
 def preparar(entrada: Path, saida: Path, *, cpu: bool = False) -> None:
