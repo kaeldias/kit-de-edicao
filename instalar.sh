@@ -11,21 +11,32 @@ for arg in "$@"; do
   esac
 done
 
-if ! command -v python3 >/dev/null 2>&1; then
-  printf '%s\n' 'Python 3.10+ is required. Install it using your operating system package manager.' >&2
-  exit 1
-fi
-python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' || { echo 'Python 3.10+ is required.' >&2; exit 1; }
-if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+install_packages() {
   if [ "$(uname -s)" = Darwin ] && command -v brew >/dev/null 2>&1; then
-    brew install ffmpeg
-  elif [ "$(uname -s)" = Linux ] && command -v apt-get >/dev/null 2>&1 && command -v sudo >/dev/null 2>&1; then
-    sudo apt-get update
-    sudo apt-get install -y ffmpeg
+    brew install "$@"
+  elif [ "$(uname -s)" = Linux ] && command -v apt-get >/dev/null 2>&1; then
+    if [ "$(id -u)" -eq 0 ]; then prefix=; elif command -v sudo >/dev/null 2>&1; then prefix=sudo; else echo 'Administrator access is needed to install packages.' >&2; return 1; fi
+    $prefix apt-get update
+    $prefix apt-get install -y "$@"
+  elif [ "$(uname -s)" = Linux ] && command -v dnf >/dev/null 2>&1; then
+    if [ "$(id -u)" -eq 0 ]; then prefix=; elif command -v sudo >/dev/null 2>&1; then prefix=sudo; else echo 'Administrator access is needed to install packages.' >&2; return 1; fi
+    $prefix dnf install -y "$@"
   else
-    echo 'Install FFmpeg and FFprobe with your package manager, then retry.' >&2
-    exit 1
+    echo 'Install Python 3.10+, venv and FFmpeg using your package manager, then retry.' >&2
+    return 1
   fi
+}
+if ! command -v python3 >/dev/null 2>&1 || ! python3 -c 'import sys; assert sys.version_info >= (3, 10)' 2>/dev/null; then
+  if [ "$(uname -s)" = Darwin ]; then install_packages python; else install_packages python3; fi
+fi
+python3 -c 'import sys; assert sys.version_info >= (3, 10)' || { echo 'Python 3.10+ is still unavailable; install a supported version and retry.' >&2; exit 1; }
+if ! python3 -c 'import venv, ensurepip' 2>/dev/null; then
+  if command -v apt-get >/dev/null 2>&1; then install_packages python3-venv
+  elif command -v dnf >/dev/null 2>&1; then install_packages python3
+  else echo 'Install Python with venv and pip support, then retry.' >&2; exit 1; fi
+fi
+if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+  install_packages ffmpeg || { echo 'Install FFmpeg and FFprobe with your package manager, then retry.' >&2; exit 1; }
 fi
 command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || { echo 'FFmpeg and FFprobe are required in PATH.' >&2; exit 1; }
 if [ ! -x .venv/bin/python ]; then

@@ -10,6 +10,6 @@ On macOS and Linux, use the same commands in a terminal but replace .venv/Script
     .venv/Scripts/python.exe ferramentas/normalizar_audio_2passos.py saidas/tutorial/cortado.mp4 saidas/tutorial/final.mp4
     .venv/Scripts/python.exe ferramentas/folha_revisao.py saidas/tutorial/final.mp4 saidas/tutorial/revisao --passo 1
 
-The first cut keeps seconds 0–1 and 2–4. FFmpeg joins both audio and video and re-encodes the result. The final file contains normalized audio. Watch and listen to it, especially around the cut. See the [review checklist](revisao.md). Create or edit captions in your editor and use the SRT checker for structural errors.
+The first cut keeps seconds 0–1 and 2–4. FFmpeg joins both audio and video and re-encodes the result. The final file contains normalized audio. Watch and listen to it, especially around the cut. See the [review checklist](review.en.md). Create or edit captions in your editor and use the SRT checker for structural errors.
 
 For your own footage, work from a copy and adjust the start and end times after reviewing the action. Formats and codecs vary, so check each export on the intended platform. Maintain a [handoff note](skills.en.md) to share decisions with another AI agent.

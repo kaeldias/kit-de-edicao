@@ -1,0 +1,7 @@
+# Working with this kit / Trabalhando com este kit
+
+Use the user's language. For a first session, start with [English](README.md) or [Português](README.pt-BR.md). Run the operating system's installer from the README and open the starter project. For beginners, explain each step, show one result, then help with the next decision. [First exercise](docs/tutorial.en.md).
+
+When resuming, read CONTINUAR.md in the user's project first. Find the latest approved version and check the referenced files before editing. Preserve source media, edit decisions and approved audio. Record relative file paths, the checks actually run, unresolved choices, and one next action with a concrete success criterion. Keep personal materials in the project and use synthetic examples for sharing.
+
+Ao retomar, leia primeiro o CONTINUAR.md do projeto. Confira a versão aprovada e os arquivos citados. Registre o que mudou, o teste realizado e o próximo passo. Se a pessoa estiver aprendendo, explique o motivo de cada etapa e peça que ela confira o resultado produzido.

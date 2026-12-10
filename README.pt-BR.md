@@ -1,10 +1,14 @@
 # Kit de edição local
 
+[Baixar ZIP](https://github.com/kaeldias/kit-de-edicao/archive/refs/heads/main.zip) · [Testes de instalação](https://github.com/kaeldias/kit-de-edicao/actions/workflows/install.yml) · [Continuidade entre IAs](AGENTS.md)
+
+Primeira vez aqui? Extraia o ZIP, abra o terminal na pasta extraída e execute o instalador abaixo para seu sistema.
+
 [English](README.md) · [Tutorial de edição do início à exportação](docs/tutorial.pt-BR.md) · [Skills e continuidade](docs/skills.pt-BR.md)
 
 ## Instalação rápida
 
-Instale Python 3.10 ou mais recente e abra um terminal na pasta do repositório. No Windows, execute:
+Abra um terminal na pasta do repositório. No Windows, execute:
 
     powershell -ExecutionPolicy Bypass -File ./instalar.ps1 -Teste
 
@@ -12,7 +16,9 @@ No macOS ou Linux, execute:
 
     bash instalar.sh --test
 
-O instalador cria um ambiente Python isolado, instala os requisitos, registra as skills embarcadas no projeto e verifica o FFmpeg. Caso ele falte, usa winget no Windows, Homebrew no macOS ou apt com sudo em sistemas Linux compatíveis. Em outras distribuições, instale FFmpeg e FFprobe pelo gerenciador do sistema. O Python e seu suporte a venv devem estar disponíveis. O teste cria um vídeo sintético em saidas. A instalação foi testada no Windows. macOS e Linux ainda precisam de teste.
+O instalador cria um ambiente Python isolado, registra as skills embarcadas e tenta instalar Python, suporte a venv e FFmpeg quando faltam. Usa winget no Windows, Homebrew no macOS, apt ou dnf em sistemas Linux compatíveis. Em outros sistemas, instale os requisitos pelo gerenciador disponível. O teste cria um vídeo sintético em saidas. A instalação foi testada no Windows. macOS e Linux ainda precisam de teste.
+
+Também cria projeto-inicial com pastas para originais, edições e exportações, além de uma nota de continuidade entre IAs. A reinstalação preserva a nota e o trabalho existente. Essa pasta fica ignorada pelo Git.
 
 Use .venv/Scripts/python.exe no Windows ou .venv/bin/python no macOS/Linux para executar as ferramentas. Se Intel QSV estiver indisponível, o preparo usa codificação por CPU.
 
@@ -64,3 +70,9 @@ Leia [fluxo de vídeo e IA local](docs/video-ia-local.md) para conhecer ferramen
 ## Uso e publicação
 
 `saidas/` e formatos comuns de mídia são ignorados pelo Git, mas revise todos os arquivos antes de publicar: regras de exclusão não garantem privacidade e arquivos já rastreados precisam de atenção adicional. O código está sob MIT e os textos e modelos próprios sob CC BY 4.0; consulte [LICENSE.md](LICENSE.md). Dependências têm licenças próprias.
+
+## Aprender com uma IA
+
+Depois da instalação, abra a pasta do kit no Codex, Claude Code ou Antigravity e experimente este primeiro pedido:
+
+> Use kit-editing-coach. Me acompanhe no primeiro exemplo, uma etapa por vez. Explique o que muda em cada etapa e me deixe conferir o resultado. Salve nosso progresso no CONTINUAR.md do meu projeto para eu continuar com outra IA.

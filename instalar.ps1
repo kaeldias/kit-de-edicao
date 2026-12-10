@@ -5,14 +5,34 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
-$python = Get-Command python -ErrorAction SilentlyContinue
-if (-not $python) { throw "Python 3.10+ is required. Install it from python.org and enable PATH." }
-& $python.Source -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"
-if ($LASTEXITCODE -ne 0) { throw "Python 3.10+ is required." }
+function Find-Python {
+    $launcher = Get-Command py.exe -ErrorAction SilentlyContinue
+    if ($launcher) {
+        & $launcher.Source -3 -c "import sys; assert sys.version_info >= (3, 10)" 2>$null
+        if ($LASTEXITCODE -eq 0) { return @{ Command = $launcher.Source; Arguments = @("-3") } }
+    }
+    $python = Get-Command python.exe -ErrorAction SilentlyContinue
+    if ($python -and $python.Source -notlike "*\WindowsApps\*") {
+        & $python.Source -c "import sys; assert sys.version_info >= (3, 10)" 2>$null
+        if ($LASTEXITCODE -eq 0) { return @{ Command = $python.Source; Arguments = @() } }
+    }
+    return $null
+}
+$python = Find-Python
+if (-not $python) {
+    if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+        throw "Install Python 3.10+ from python.org with PATH enabled and retry."
+    }
+    & winget install --id Python.Python.3.12 --exact --scope user --silent --accept-package-agreements --accept-source-agreements
+    if ($LASTEXITCODE -ne 0) { throw "Python installation failed. Install it from python.org and retry." }
+    $env:Path = [Environment]::GetEnvironmentVariable("Path", "User") + ";" + [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + $env:Path
+    $python = Find-Python
+    if (-not $python) { throw "Python was installed but is unavailable in this shell. Restart PowerShell and retry." }
+}
 
 $envPath = Join-Path $root ".venv"
 if (-not (Test-Path (Join-Path $envPath "Scripts\python.exe"))) {
-    & $python.Source -m venv $envPath
+    & $python.Command @($python.Arguments) -m venv $envPath
     if ($LASTEXITCODE -ne 0) { throw "Could not create the Python virtual environment." }
 }
 $venvPython = Join-Path $envPath "Scripts\python.exe"
