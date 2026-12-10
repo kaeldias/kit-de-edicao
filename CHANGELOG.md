@@ -8,6 +8,9 @@ This file lists the changes that affect people using the kit. The format follows
 
 ### Acrescentado / Added
 
+- `tools/diagnostico.py` confere Python, FFmpeg, ambiente do kit, skills e projeto inicial, diz como resolver o que falta e gera um resumo para issues.
+- Testes automáticos em `tests/` para validar_srt, gerar_srt e cortar_silencios, rodados no CI.
+- `CITATION.cff` para citar o kit em trabalhos acadêmicos.
 - README com selos, sumário, início em três passos, tabela de ferramentas, opções do instalador e problemas comuns, em português e inglês.
 - Índice da documentação em `docs/README.md`.
 - `CONTRIBUTING.md`, modelos de issue e de pull request.
@@ -15,6 +18,7 @@ This file lists the changes that affect people using the kit. The format follows
 
 ### Corrigido / Fixed
 
+- `preparar_midia.py`, `analisar_referencia.py` e `validar_srt.py` explicam em português quando o arquivo ou a pasta de entrada não existe, sem rastreamento de erro.
 - `ferramentas/gerar_sfx.py` aceita `--help` e mostra o uso, em vez de criar uma pasta chamada `--help`.
 - A skill kit-editing-coach lista os quatro pontos de partida que anuncia.
 - O README em inglês aponta para o guia de IA local em inglês.

@@ -192,11 +192,17 @@ O [índice da documentação](docs/README.md) mostra cada guia em português e e
 
 ## Problemas comuns
 
+Comece pelo diagnóstico. Ele não altera nada e diz o que falta e como resolver:
+
+```bash
+python tools/diagnostico.py
+```
+
 - A preparação ficou lenta, o áudio saiu de sincronia ou a ferramenta recusou a saída: veja [armadilhas](docs/armadilhas.md).
 - A GPU ou a NPU não foi usada: veja [hardware](docs/hardware.pt-BR.md) e rode `ferramentas/hardware.py` com o Python do kit.
 - A skill não apareceu no assistente: abra um novo chat na pasta e peça para ler `AGENTS.md` e `skills/kit-editing-coach/SKILL.md`.
 
-Se o problema continuar, [abra uma issue](https://github.com/kaeldias/kit-de-edicao/issues/new/choose) com o sistema, o comando e a mensagem de erro.
+Se o problema continuar, [abra uma issue](https://github.com/kaeldias/kit-de-edicao/issues/new/choose) com o comando, a mensagem de erro e o resumo final do diagnóstico.
 
 ## Contribuir
 

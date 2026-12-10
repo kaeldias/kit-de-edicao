@@ -13,6 +13,8 @@ else:
 
 
 def preparar(entrada: Path, saida: Path, *, cpu: bool = False) -> None:
+    if not entrada.is_file():
+        raise FileNotFoundError(f"Arquivo de entrada não encontrado: {entrada}")
     if saida.suffix.lower() != ".mp4":
         raise ValueError("A saída deve ter extensão .mp4.")
     if saida.exists() or entrada.resolve() == saida.resolve():

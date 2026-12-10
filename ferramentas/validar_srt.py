@@ -47,6 +47,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arquivo", type=Path)
     args = p.parse_args()
+    if not args.arquivo.is_file():
+        p.error(f"Arquivo SRT não encontrado: {args.arquivo}")
     try:
         erros = validar(args.arquivo.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeError) as exc:

@@ -37,3 +37,9 @@ body:
     attributes:
       label: Arquivo de entrada / Input file
       description: Duração, resolução, origem (celular, câmera, tela) / Duration, resolution, source (phone, camera, screen)
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Resultado do diagnóstico / Readiness check output
+      description: Cole o que `python tools/diagnostico.py` mostrou / Paste what `python tools/diagnostico.py` printed
+      render: text

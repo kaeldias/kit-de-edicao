@@ -194,11 +194,17 @@ The [documentation index](docs/README.md) lists every guide in English and Portu
 
 ## Troubleshooting
 
+Start with the readiness check. It changes nothing and tells you what is missing and how to fix it:
+
+```bash
+python tools/diagnostico.py
+```
+
 - Preparation is slow, audio drifts out of sync, or a tool refuses the output path: see [pitfalls](docs/pitfalls.md).
 - The GPU or NPU was not used: see [hardware](docs/hardware.en.md) and run `ferramentas/hardware.py` with the kit's Python.
 - The skill does not show up in your assistant: start a fresh chat in the folder and ask it to read `AGENTS.md` and `skills/kit-editing-coach/SKILL.md`.
 
-If the problem persists, [open an issue](https://github.com/kaeldias/kit-de-edicao/issues/new/choose) with your system, the command and the error message.
+If the problem persists, [open an issue](https://github.com/kaeldias/kit-de-edicao/issues/new/choose) with the command, the error message and the summary at the end of the readiness check.
 
 ## Contributing
 
