@@ -40,12 +40,12 @@ jobs:
               subprocess.run([sys.executable, "ferramentas/preparar_midia.py", original, output, "--cpu"], check=True)
               result = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name", "-of", "json", output])
               assert json.loads(result)["streams"][0]["codec_name"] == "h264"
-      - name: Check both agent registrations
+      - name: Check project skills for all supported assistants
         shell: python
         run: |
           from pathlib import Path
           skills = ["brag-slim","kit-editing-coach"]
-          for folder in [".agents", ".claude"]:
+          for folder in [".agents", ".claude", ".github"]:
               for name in skills:
                   entry = Path(folder, "skills", name, "SKILL.md")
                   assert entry.is_file(), entry

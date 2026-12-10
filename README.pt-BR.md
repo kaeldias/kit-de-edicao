@@ -8,6 +8,23 @@ Primeira vez aqui? Extraia o ZIP, abra o terminal na pasta extraída e execute o
 
 O kit funciona em computadores de diferentes marcas com Windows, macOS ou Linux. Para exportar em H.264, basta a CPU e uma versão do FFmpeg com libx264.
 
+## Use com sua IA
+
+[English version of these instructions](README.md#use-with-your-ai-assistant)
+
+Depois de rodar o instalador, abra a **pasta extraída inteira** no aplicativo. As skills ficam registradas dentro dela.
+
+| Aplicativo | Onde começar |
+|---|---|
+| Codex | Abra a pasta como projeto e inicie um chat. O Codex encontra as skills em `.agents/skills`. |
+| Claude Code | Abra o terminal na pasta e execute `claude`. As skills ficam em `.claude/skills`. |
+| VS Code com GitHub Copilot | Use **Arquivo → Abrir Pasta** e abra o chat do Copilot no modo agente. O kit registra as skills em `.github/skills`. |
+| Google Antigravity | Abra a pasta como workspace e inicie um chat do agente. As skills ficam em `.agents/skills`. |
+
+Experimente dizer **“Tenho uma ideia para um Reel e nunca escrevi um roteiro. Me guie até o primeiro corte.”** Se já gravou, diga **“Tenho dois takes. Me ajude a escolher a abertura.”** A IA usa o material disponível, explica uma decisão por vez e registra onde você parou. Se a skill não aparecer, abra um novo chat na pasta e peça para ler `AGENTS.md` e `skills/kit-editing-coach/SKILL.md`. Você usa a conta ou extensão do assistente escolhido.
+
+[Catálogo por tarefa](docs/ferramentas.pt-BR.md) · [Hardware, NPU e drivers](docs/hardware.pt-BR.md) · [Kit de escrita em português](https://github.com/kaeldias/kit-de-escrita/blob/main/README.pt-BR.md)
+
 ## Instalação rápida
 
 Abra um terminal na pasta do repositório. No Windows, execute:
@@ -30,7 +47,7 @@ Ferramentas para preparar vídeos, normalizar o áudio, gerar efeitos sonoros e 
 
 - Python 3.10 ou posterior e FFmpeg/FFprobe disponíveis no PATH. Para HDR, o FFmpeg precisa dos filtros `zscale` e `tonemap`.
 - Instale as dependências na pasta do projeto: `python -m pip install -r requirements.txt`. A instalação busca pacotes na internet; não inclui modelos de IA.
-- O preparo tenta Intel Quick Sync Video (QSV) depois de testá-lo; se indisponível, usa `libx264`. Outros recursos da GPU e NPU não são utilizados automaticamente.
+- O preparo testa os codificadores disponíveis e usa a CPU quando necessário. O instalador também verifica a presença de uma NPU.
 
 ## Experimente sem arquivos pessoais
 

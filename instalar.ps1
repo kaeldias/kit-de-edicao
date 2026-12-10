@@ -1,6 +1,7 @@
 param(
     [switch]$Teste,
-    [switch]$PularSkills
+    [switch]$PularSkills,
+    [switch]$Drivers
 )
 
 $ErrorActionPreference = "Stop"
@@ -38,6 +39,8 @@ if (-not (Test-Path (Join-Path $envPath "Scripts\python.exe"))) {
 $venvPython = Join-Path $envPath "Scripts\python.exe"
 & $venvPython -m pip install -r (Join-Path $root "requirements.txt")
 if ($LASTEXITCODE -ne 0) { throw "Python dependency installation failed." }
+& $venvPython (Join-Path $root "tools\npu.py") --setup
+if ($LASTEXITCODE -ne 0) { Write-Warning "NPU setup failed; the kit can still run on CPU." }
 
 if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw "FFmpeg and FFprobe are required. Install FFmpeg and add its bin directory to PATH." }
@@ -50,6 +53,11 @@ if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Comman
         throw "FFmpeg was installed but is not on PATH in this session. Restart PowerShell and retry."
     }
 }
+
+$hardwareArgs = @()
+if ($Drivers) { $hardwareArgs += "--drivers" }
+& $venvPython (Join-Path $root "ferramentas\hardware.py") @hardwareArgs
+if ($LASTEXITCODE -ne 0) { Write-Warning "Hardware check or driver settings could not be opened." }
 
 if (-not $PularSkills) {
     $skillsInstaller = Join-Path $root "tools\install_skills.py"
@@ -68,6 +76,8 @@ if (-not (Test-Path $handoff)) {
 }
 Write-Host "Installed. Project folder: $project"
 Write-Host "Follow docs/tutorial.pt-BR.md or docs/tutorial.en.md. Use .venv\Scripts\python.exe for the kit scripts."
+Write-Host "Open this folder in Codex, Claude Code, VS Code (Copilot) or Antigravity. Ask: Guide me through my first edit."
+Write-Host "Abra esta pasta na sua IA e diga: Me guie na primeira edicao. Guias: README.md / README.pt-BR.md."
 if ($Teste) {
     $sample = Join-Path $root ("saidas\teste-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
     New-Item -ItemType Directory -Path $sample | Out-Null

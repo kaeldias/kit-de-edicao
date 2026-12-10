@@ -1,0 +1,50 @@
+# Ferramentas por tarefa
+
+Depois de instalar o kit, abra um terminal na pasta dele. Nos exemplos, substitua `PYTHON` por `.venv\Scripts\python.exe` no Windows ou `.venv/bin/python` no macOS e Linux. Troque nomes de arquivos pelos seus. Coloque os originais na pasta de projeto escolhida.
+
+| Tarefa | Comando ou recurso | O que é necessário |
+| --- | --- | --- |
+| Organizar as gravações | `PYTHON ferramentas/inventariar_midia.py projeto-inicial/originais` | Incluído. FFprobe examina a pasta e mostra um JSON com duração, vídeo e áudio. |
+| Preparar vídeo para edição | `PYTHON ferramentas/preparar_midia.py entrada.mp4 preparado.mp4` | Incluído. FFmpeg. Acrescente `--cpu` para codificação por CPU. |
+| Analisar uma referência visual | `PYTHON ferramentas/analisar_referencia.py pasta_de_referencias` | Incluído. Forneça vídeos de referência e uma pasta para os resultados. |
+| Transcrever falas | `PYTHON ferramentas/transcrever.py entrada.mp4 fala.json` | Opcional. Instale `PYTHON -m pip install faster-whisper`; o modelo `small` é baixado no primeiro uso. Processamento por CPU, com marcação de palavras. Troque o modelo por `--modelo nome` e idioma por `--idioma en`. Revise os resultados. |
+| Encontrar recados falados | `PYTHON ferramentas/notas_gravacao.py fala.json recados.json` | Incluído. Diga “nota de edição” e finalize com “fim da nota”. Confira os tempos antes de cortar. Aceita JSON da transcrição acima. |
+| Equilibrar volume | `PYTHON ferramentas/normalizar_audio_2passos.py entrada.wav saida.wav` | Incluído. FFmpeg com filtro loudnorm. O resultado deve ser escutado. |
+| Criar efeitos sonoros | `PYTHON ferramentas/gerar_sfx.py efeitos` | Incluído. Pasta de saída nova. Efeitos sintéticos para escolher e ajustar na montagem. |
+| Conferir arquivo de legendas | `PYTHON ferramentas/validar_srt.py legenda.srt` | Incluído. Confere formato e tempos. Compare texto e sincronia com a fala. |
+| Revisar a montagem | `PYTHON ferramentas/folha_revisao.py video.mp4 revisao` | Incluído. Gera quadros com tempo e um formulário de revisão. Assista ao vídeo e ouça o áudio também. |
+| Planejar imagens e cenas | `PYTHON ferramentas/prompt_cinema_json.py --teste` | Incluído. Modelo de prompt para personagens, enquadramento e continuidade. |
+| Continuar com outra IA | Copie `docs/handoff-template.md` para o projeto e preencha decisões e próximos passos. | Incluído. O instalador cria um modelo em `projeto-inicial/CONTINUAR.md`. |
+| Aprender edição | [Tutorial](tutorial.pt-BR.md), [revisão](revisao.md) e [skills](skills.pt-BR.md) | Incluídos. O tutorial percorre o primeiro vídeo. |
+
+Para corte, montagem e mixagem com uma linha do tempo, use um editor compatível com seu sistema. Para geração de cenas e ferramentas adicionais de IA, consulte o [guia de IA local](video-ia-local.md) e siga a instalação e as licenças dos projetos escolhidos. Modelos, vídeos e vozes pertencem aos respectivos projetos e exigem arquivos próprios.
+
+O kit público reúne recursos gerais. Projetos específicos, logins, mídia de família e gravações pessoais do kit original exigem material do próprio usuário.
+
+## Áudio, voz e transcrição por acelerador
+
+Para preparar dependências opcionais, use o Python do ambiente do kit indicado acima. Cada projeto externo pode exigir outras versões de Python, drivers, armazenamento e licença.
+
+**Separar voz e música.** Demucs é um projeto externo. Instale com `PYTHON -m pip install demucs`, depois execute `PYTHON -m demucs --two-stems vocals -d cpu -o separacao entrada.wav`. O modelo é baixado na primeira execução e os arquivos de voz e acompanhamento ficam em subpastas de `separacao`. Ouça a separação antes de usar. Confira a instalação e a licença no [projeto Demucs](https://github.com/facebookresearch/demucs).
+
+**Transcrição Intel em CPU, GPU ou NPU.** Instale `PYTHON -m pip install openvino-genai huggingface-hub`. Para baixar um modelo, execute `PYTHON -c "from huggingface_hub import snapshot_download; snapshot_download('OpenVINO/whisper-small-int8-ov', local_dir='modelos/whisper-small-int8-ov')"`. Depois execute:
+
+```text
+PYTHON ferramentas/transcrever_openvino.py entrada.wav transcricao.json --modelo modelos/whisper-small-int8-ov --dispositivo CPU
+```
+
+Troque `CPU` por `GPU` ou `NPU` após verificar os dispositivos e drivers com `PYTHON tools/npu.py` e consultar [hardware](hardware.pt-BR.md). O script salva trechos com tempos, sem tempos por palavra. Em outro processador, use a transcrição faster-whisper indicada na tabela. `PYTHON ferramentas/indice_transcricao_local.py transcricao.json` mostra um índice compacto e `--contexto ID` recupera o trecho com vizinhos.
+
+**Voz sintética e clonagem.** O kit local usa Chatterbox e Kokoro, projetos externos que dependem de modelos e ambientes próprios. Comece pelas instruções oficiais de [Chatterbox](https://github.com/resemble-ai/chatterbox) ou [Kokoro](https://github.com/hexgrad/kokoro), instale os requisitos para o sistema e gere um trecho curto antes de produzir o roteiro. O áudio de referência pertence a cada pessoa. Confira autorização e licença de voz, modelo e conteúdo.
+
+## Cenas, modelagem e acabamento
+
+**Cenas por IA.** Instale o [ComfyUI](https://github.com/Comfy-Org/ComfyUI) pelas instruções de seu sistema. Para Wan 2.2, abra o modelo de fluxo compatível com a versão e siga o [tutorial oficial Wan](https://docs.comfy.org/tutorials/video/wan/wan2_2); coloque os modelos nas pastas indicadas pelo tutorial e teste um clipe pequeno. O fluxo e os modelos são instalados à parte. Hardware, memória e versões determinam o que pode rodar.
+
+**Modelagem e animação.** Instale [Blender](https://www.blender.org/download/), crie um projeto, modele ou importe personagens e cenários, faça rig e animação na linha do tempo e renderize um teste curto. Os personagens, rigs e cenas pessoais do kit local dependem dos arquivos de cada projeto.
+
+**Fluidez, ampliação e som.** RIFE, SeedVR2 e MMAudio são extensões/modelos independentes de ComfyUI. Instale cada um pelo respectivo projeto, confirme dependências e licença, carregue o fluxo compatível e compare uma amostra com o clipe original antes de processar o vídeo todo. As configurações variam conforme versão e hardware. Para fluxo de edição e critérios de revisão, use o [guia de IA](video-ia-local.md) e a [rubrica](revisao.md).
+
+## Cobertura do kit local
+
+Estão incluídos os recursos da tabela, inventário, índice de transcrição e instruções entre IAs. Os módulos externos acima ampliam separação de áudio, voz, vídeo por IA e 3D. Scripts feitos para episódios específicos, interfaces de publicação em contas pessoais e modelos com distribuição própria precisam de adaptação ou instalação independente. Consulte o projeto original antes de redistribuir componentes de terceiros.

@@ -3,10 +3,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 test_mode=0
 skip_skills=0
+drivers=0
 for arg in "$@"; do
   case "$arg" in
     --test) test_mode=1 ;;
     --skip-skills) skip_skills=1 ;;
+    --drivers) drivers=1 ;;
     *) printf 'Unknown option: %s\n' "$arg" >&2; exit 2 ;;
   esac
 done
@@ -43,6 +45,12 @@ if [ ! -x .venv/bin/python ]; then
   python3 -m venv .venv || { echo 'Could not create venv. On Debian/Ubuntu install python3-venv and retry.' >&2; exit 1; }
 fi
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python tools/npu.py --setup || echo 'NPU setup failed; the kit can still run on CPU.' >&2
+if [ "$drivers" -eq 1 ]; then
+  .venv/bin/python ferramentas/hardware.py --drivers || echo 'Hardware check or driver settings could not be opened.' >&2
+else
+  .venv/bin/python ferramentas/hardware.py || echo 'Hardware check failed; the kit can still run on CPU.' >&2
+fi
 if [ "$skip_skills" -eq 0 ]; then
   test -f tools/install_skills.py || { echo 'Missing tools/install_skills.py. Restore the complete repository.' >&2; exit 1; }
   .venv/bin/python tools/install_skills.py
@@ -53,6 +61,8 @@ if [ ! -e projeto-inicial/CONTINUAR.md ]; then
 fi
 echo 'Installed. Project folder: projeto-inicial'
 echo 'Follow docs/tutorial.pt-BR.md or docs/tutorial.en.md. Use .venv/bin/python for the kit scripts.'
+echo 'Open this folder in Codex, Claude Code, VS Code (Copilot) or Antigravity. Ask: Guide me through my first edit.'
+echo 'Abra esta pasta na sua IA e diga: Me guie na primeira edição. Guias: README.md / README.pt-BR.md.'
 if [ "$test_mode" -eq 1 ]; then
   mkdir -p saidas
   sample=$(mktemp -d saidas/teste-XXXXXXXX)

@@ -8,6 +8,23 @@ Prepare short videos with Python, FFmpeg, and optional AI-assisted workflows. Th
 
 [Português brasileiro](README.pt-BR.md) · [Step-by-step tutorial](docs/tutorial.en.md) · [AI and skills](docs/skills.en.md) · [Review checklist](docs/review.en.md)
 
+## Use with your AI assistant
+
+[Instruções em português brasileiro](README.pt-BR.md#use-com-sua-ia)
+
+After running the installer, open the **entire extracted folder** in your app. Skills are registered inside this workspace.
+
+| App | Where to start |
+|---|---|
+| Codex | Open the folder as a project and start a chat. Codex discovers skills in `.agents/skills`. |
+| Claude Code | Open a terminal in the folder and run `claude`. Skills are registered in `.claude/skills`. |
+| VS Code with GitHub Copilot | Use **File → Open Folder**, then open Copilot Chat in agent mode. The kit registers skills in `.github/skills`. |
+| Google Antigravity | Open the folder as a workspace and start an agent chat. Skills are registered in `.agents/skills`. |
+
+Try **“I have an idea for a Reel and have never written a script. Walk me through my first cut.”** If you already have footage, try **“I recorded two takes. Help me pick an opening.”** The assistant works with the material you have, explains one decision at a time and records where you stopped. If the skill isn't visible, start a fresh chat in the folder and ask it to read `AGENTS.md` and `skills/kit-editing-coach/SKILL.md`. Use the account or extension for your chosen assistant.
+
+[Tools by task](docs/tools.en.md) · [Hardware, NPUs and drivers](docs/hardware.en.md) · [Writing kit in English](https://github.com/kaeldias/kit-de-escrita)
+
 ## Install on your computer
 
 Clone the repository, open PowerShell in its folder, and run:
@@ -22,13 +39,13 @@ On macOS or Linux, run the equivalent command:
 
     bash instalar.sh --test
 
-The installers try to install missing Python 3.10+, venv support and FFmpeg with winget, Homebrew, apt or dnf. Follow their prompts and system instructions. Other systems need these dependencies installed separately. If Intel Quick Sync is unavailable, video preparation falls back to CPU encoding. See the installation checks linked above for the latest run on all three platforms.
+The installers try to install missing Python 3.10+, venv support and FFmpeg with winget, Homebrew, apt or dnf. Follow their prompts and system instructions. Other systems need these dependencies installed separately. Video preparation tests hardware encoding and can fall back to CPU encoding. See the installation checks linked above for the latest run on all three platforms.
 
 Use .venv/Scripts/python.exe on Windows or .venv/bin/python on macOS and Linux. To export entirely on the CPU, run the environment’s Python with `ferramentas/preparar_midia.py input.mp4 output.mp4 --cpu`. Script names, options and messages are in Portuguese. See the [tutorial](docs/tutorial.en.md) for cutting and exporting a sample video. The [Portuguese guide](README.pt-BR.md) includes additional commands.
 
 ## What is included
 
-- Media preparation with Intel Quick Sync Video when available, otherwise libx264.
+- Media preparation with a tested hardware encoder or CPU encoding with libx264.
 - Two-pass loudness normalization, synthetic sound effects, contact sheets and SRT structural validation.
 - Reference-video sampling and a structured fictional cinema prompt.
 - Bundled brag-slim and kit-editing-coach skills, registered in this workspace for compatible agents, plus a continuity handoff pattern.
