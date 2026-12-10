@@ -89,6 +89,7 @@ Para aprender passo a passo, este primeiro pedido funciona em qualquer um dos ap
 | Gerar e conferir legendas SRT | `ferramentas/gerar_srt.py`, `ferramentas/validar_srt.py` | Incluído |
 | Criar efeitos sonoros sintéticos | `ferramentas/gerar_sfx.py` | Incluído |
 | Revisar a montagem em quadros | `ferramentas/folha_revisao.py`, `ferramentas/juntar_quadros.py` | FFmpeg e Pillow |
+| Conferir o vídeo exportado para Reels, TikTok, Shorts ou YouTube | `ferramentas/verificar_entrega.py` | FFmpeg |
 | Analisar um vídeo de referência | `ferramentas/analisar_referencia.py` | FFmpeg |
 | Planejar cenas para IA | `ferramentas/prompt_cinema_json.py`, `ferramentas/curvas_movimento.py` | Incluído |
 | Medir tom de voz, detectar batidas, separar voz | `ferramentas/medir_tom.py`, `ferramentas/batidas.py`, `ferramentas/separar_audio.py` | Opcional: librosa ou Demucs |
@@ -160,7 +161,7 @@ O [tutorial](docs/tutorial.pt-BR.md) continua daqui: corta um trecho do vídeo s
 2. Monte o vídeo em seu editor. Planeje a abertura, preserve o sentido das falas e use cortes e efeitos a serviço da história.
 3. Acrescente legendas revisadas, legíveis e afastadas das bordas e dos controles das plataformas. Para criar um rascunho, transcreva o áudio e converta os trechos para SRT com os comandos do [catálogo](docs/ferramentas.pt-BR.md).
 4. Normalize se necessário, gere a folha, assista e escute o vídeo completo. Verifique sincronização, cortes, textos, privacidade e qualidade em uma tela pequena. A folha não substitui essa revisão.
-5. Exporte uma cópia adequada ao destino e confira o arquivo exportado. Veja [guia de revisão](docs/revisao.md).
+5. Exporte uma cópia adequada ao destino e confira o arquivo exportado com `python ferramentas/verificar_entrega.py video.mp4 --plataforma reels` (ou `tiktok`, `shorts`, `youtube`). A ferramenta aponta tamanho, proporção, duração, rotação do celular, formato de cor, codificação e volume fora do esperado, e diz como resolver. Veja [guia de revisão](docs/revisao.md).
 
 ## Ferramentas adicionais
 

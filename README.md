@@ -89,6 +89,7 @@ To learn step by step, this first message works in any of these apps:
 | Draft and check SRT subtitles | `ferramentas/gerar_srt.py`, `ferramentas/validar_srt.py` | Included |
 | Synthesize sound effects | `ferramentas/gerar_sfx.py` | Included |
 | Review an edit as frames | `ferramentas/folha_revisao.py`, `ferramentas/juntar_quadros.py` | FFmpeg and Pillow |
+| Check an export for Reels, TikTok, Shorts or YouTube | `ferramentas/verificar_entrega.py` | FFmpeg |
 | Analyze a reference video | `ferramentas/analisar_referencia.py` | FFmpeg |
 | Plan scenes for AI generation | `ferramentas/prompt_cinema_json.py`, `ferramentas/curvas_movimento.py` | Included |
 | Measure pitch, detect beats, separate vocals | `ferramentas/medir_tom.py`, `ferramentas/batidas.py`, `ferramentas/separar_audio.py` | Optional: librosa or Demucs |
@@ -162,7 +163,7 @@ The [tutorial](docs/tutorial.en.md) continues from here: it cuts a section of th
 2. Assemble the video in your editor. Plan the opening, preserve the meaning of what was said, and use cuts and effects in service of the story.
 3. Add reviewed subtitles that are legible and kept clear of the edges and platform controls. To draft them, transcribe the audio and turn the segments into SRT with the commands in the [task catalog](docs/tools.en.md).
 4. Normalize if needed, generate the review sheet, then watch and listen to the whole video. Check sync, cuts, text, privacy and quality on a small screen. The sheet does not replace this review.
-5. Export a copy suited to its destination and check the exported file. See the [review checklist](docs/review.en.md).
+5. Export a copy suited to its destination and check the exported file with `python ferramentas/verificar_entrega.py video.mp4 --plataforma reels` (or `tiktok`, `shorts`, `youtube`). It flags size, aspect ratio, duration, phone rotation, color format, codec and loudness that miss the target, and says how to fix each one. See the [review checklist](docs/review.en.md).
 
 ## Additional tools
 

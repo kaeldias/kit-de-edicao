@@ -8,6 +8,7 @@ This file lists the changes that affect people using the kit. The format follows
 
 ### Acrescentado / Added
 
+- `ferramentas/verificar_entrega.py` confere o vídeo exportado para Reels, TikTok, Shorts ou YouTube: tamanho, proporção, duração, rotação do celular, formato de cor, codificação, volume e pico real. Diz como resolver cada item e tem `--json`, `--estrito` e `--sem-volume`.
 - Código de conduta (`CODE_OF_CONDUCT.md`), com denúncia pelo próprio GitHub, sem e-mail pessoal.
 - O instalador também roda como `install.ps1` e `install.sh`, os nomes do kit de escrita. `instalar.ps1` e `instalar.sh` continuam valendo, e o CI testa os dois nomes.
 - `tools/diagnostico.py` confere Python, FFmpeg, ambiente do kit, skills e projeto inicial, diz como resolver o que falta e gera um resumo para issues.
@@ -20,6 +21,7 @@ This file lists the changes that affect people using the kit. The format follows
 
 ### Corrigido / Fixed
 
+- `tools/check_links.py` aceita links e âncoras com espaço ou acento codificado (`%20`, `%C3%A7`), que antes eram dados como quebrados.
 - `preparar_midia.py`, `analisar_referencia.py` e `validar_srt.py` explicam em português quando o arquivo ou a pasta de entrada não existe, sem rastreamento de erro.
 - `ferramentas/gerar_sfx.py` aceita `--help` e mostra o uso, em vez de criar uma pasta chamada `--help`.
 - A skill kit-editing-coach lista os quatro pontos de partida que anuncia.

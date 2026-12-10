@@ -7,6 +7,7 @@ import argparse
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {".git", ".venv", ".agents", ".claude", "node_modules", "saidas", "projeto-inicial"}
@@ -47,6 +48,8 @@ def main():
             if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target):
                 continue
             path, _, fragment = target.partition("#")
+            # %20 and other escapes name the same file or heading as the plain text.
+            path, fragment = unquote(path), unquote(fragment)
             destination = (page.parent / path).resolve() if path else page
             if not destination.exists():
                 print(f"{rel.as_posix()}: missing file / arquivo ausente -> {target}")
