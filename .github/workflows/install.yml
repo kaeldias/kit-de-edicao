@@ -63,3 +63,22 @@ jobs:
                   entry = Path(folder, "skills", name, "SKILL.md")
                   assert entry.is_file(), entry
                   assert Path("skills", name, "SKILL.md").is_file()
+      - name: Show the help of every tool
+        shell: python
+        run: |
+          import os, subprocess
+          from pathlib import Path
+          venv = Path(".venv") / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
+          # These run an action without arguments or need an optional package.
+          skip = {"batidas.py", "codificador.py", "curvas_movimento.py", "install_skills.py"}
+          scripts = sorted(Path("ferramentas").glob("*.py")) + sorted(Path("tools").glob("*.py"))
+          failed = []
+          for script in scripts:
+              if script.name in skip or script.name.startswith("_"):
+                  continue
+              result = subprocess.run([str(venv), str(script), "--help"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+              if result.returncode != 0 or "usage" not in result.stdout.lower():
+                  failed.append(f"{script}: {result.stderr.strip()[-300:]}")
+          assert not failed, "\n".join(failed)
+      - name: Check links in Markdown files
+        run: python tools/check_links.py
