@@ -4,6 +4,8 @@
 
 First time here? Extract the ZIP, open a terminal in the extracted folder, and run the installer below for your operating system.
 
+**Prefer to install from chat?** Extract the ZIP, open the entire folder in your assistant and paste: “Read this folder’s README.md, run the installer for my operating system, then guide me through my first exercise.” If the app asks for terminal access, review the command it displays.
+
 Prepare short videos with Python, FFmpeg, and optional AI-assisted workflows. This toolkit provides media preparation, audio loudness normalization, subtitle validation, reference analysis, and contact sheets. The core tools run on Windows, macOS and Linux with Python 3.10+ and FFmpeg/FFprobe. A CPU and an FFmpeg build with libx264 are sufficient for H.264 export.
 
 [Português brasileiro](README.pt-BR.md) · [Step-by-step tutorial](docs/tutorial.en.md) · [AI and skills](docs/skills.en.md) · [Review checklist](docs/review.en.md)
@@ -50,7 +52,7 @@ Use .venv/Scripts/python.exe on Windows or .venv/bin/python on macOS and Linux. 
 - Reference-video sampling and a structured fictional cinema prompt.
 - Bundled brag-slim and kit-editing-coach skills, registered in this workspace for compatible agents, plus a continuity handoff pattern.
 
-These tools help with editing and review. The SRT checker does not verify speech timing. Audio normalization does not remove noise. The tools do not create captions or animate still images automatically. NPU acceleration is not automatic. The optional [local AI guide](docs/local-ai.en.md) describes model and hardware limitations.
+These tools help with editing and review. The SRT checker does not verify speech timing. Audio normalization does not remove noise. To draft captions, transcribe the audio and turn the segments into SRT with the commands in the [task catalog](docs/tools.en.md). The optional [local AI guide](docs/local-ai.en.md) describes model and hardware limitations.
 
 ## License
 

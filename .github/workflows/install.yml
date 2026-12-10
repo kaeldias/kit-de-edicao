@@ -40,6 +40,18 @@ jobs:
               subprocess.run([sys.executable, "ferramentas/preparar_midia.py", original, output, "--cpu"], check=True)
               result = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name", "-of", "json", output])
               assert json.loads(result)["streams"][0]["codec_name"] == "h264"
+      - name: Turn a transcript into subtitles and validate it
+        shell: python
+        run: |
+          import json, subprocess, sys, tempfile
+          from pathlib import Path
+          with tempfile.TemporaryDirectory() as folder:
+              source = Path(folder) / "transcript.json"
+              output = Path(folder) / "captions.srt"
+              source.write_text(json.dumps([{"start": 0.25, "end": 1.5, "text": "First take."}]), encoding="utf-8")
+              subprocess.run([sys.executable, "ferramentas/gerar_srt.py", source, output], check=True)
+              subprocess.run([sys.executable, "ferramentas/validar_srt.py", output], check=True)
+              assert "00:00:00,250 --> 00:00:01,500" in output.read_text(encoding="utf-8")
       - name: Check project skills for all supported assistants
         shell: python
         run: |

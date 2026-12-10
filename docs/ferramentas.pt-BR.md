@@ -27,13 +27,13 @@ Para preparar dependências opcionais, use o Python do ambiente do kit indicado 
 
 **Separar voz e música.** Demucs é um projeto externo. Instale com `PYTHON -m pip install demucs`, depois execute `PYTHON -m demucs --two-stems vocals -d cpu -o separacao entrada.wav`. O modelo é baixado na primeira execução e os arquivos de voz e acompanhamento ficam em subpastas de `separacao`. Ouça a separação antes de usar. Confira a instalação e a licença no [projeto Demucs](https://github.com/facebookresearch/demucs).
 
-**Transcrição Intel em CPU, GPU ou NPU.** Instale `PYTHON -m pip install openvino-genai huggingface-hub`. Para baixar um modelo, execute `PYTHON -c "from huggingface_hub import snapshot_download; snapshot_download('OpenVINO/whisper-small-int8-ov', local_dir='modelos/whisper-small-int8-ov')"`. Depois execute:
+**Transcrição Intel em CPU, GPU ou NPU.** Instale `PYTHON -m pip install openvino-genai huggingface-hub`. Para baixar um modelo, execute `PYTHON -c "from huggingface_hub import snapshot_download; snapshot_download('OpenVINO/whisper-small-int8-ov', local_dir='saidas/modelos/whisper-small-int8-ov')"`. Depois execute:
 
 ```text
-PYTHON ferramentas/transcrever_openvino.py entrada.wav transcricao.json --modelo modelos/whisper-small-int8-ov --dispositivo CPU
+PYTHON ferramentas/transcrever_openvino.py entrada.wav transcricao.json --modelo saidas/modelos/whisper-small-int8-ov --dispositivo CPU
 ```
 
-Troque `CPU` por `GPU` ou `NPU` após verificar os dispositivos e drivers com `PYTHON tools/npu.py` e consultar [hardware](hardware.pt-BR.md). O script salva trechos com tempos, sem tempos por palavra. Em outro processador, use a transcrição faster-whisper indicada na tabela. `PYTHON ferramentas/indice_transcricao_local.py transcricao.json` mostra um índice compacto e `--contexto ID` recupera o trecho com vizinhos.
+Troque `CPU` por `GPU` ou `NPU` após consultar os dispositivos com `PYTHON -c "import openvino as ov; print(ov.Core().available_devices)"`, verificar a NPU com `PYTHON tools/npu.py` e consultar [hardware](hardware.pt-BR.md). O script salva trechos com tempos, sem tempos por palavra. Em outro processador, use a transcrição faster-whisper indicada na tabela. `PYTHON ferramentas/indice_transcricao_local.py transcricao.json` mostra um índice compacto e `--contexto ID` recupera o trecho com vizinhos.
 
 **Voz sintética e clonagem.** O kit local usa Chatterbox e Kokoro, projetos externos que dependem de modelos e ambientes próprios. Comece pelas instruções oficiais de [Chatterbox](https://github.com/resemble-ai/chatterbox) ou [Kokoro](https://github.com/hexgrad/kokoro), instale os requisitos para o sistema e gere um trecho curto antes de produzir o roteiro. O áudio de referência pertence a cada pessoa. Confira autorização e licença de voz, modelo e conteúdo.
 
@@ -48,3 +48,11 @@ Troque `CPU` por `GPU` ou `NPU` após verificar os dispositivos e drivers com `P
 ## Cobertura do kit local
 
 Estão incluídos os recursos da tabela, inventário, índice de transcrição e instruções entre IAs. Os módulos externos acima ampliam separação de áudio, voz, vídeo por IA e 3D. Scripts feitos para episódios específicos, interfaces de publicação em contas pessoais e modelos com distribuição própria precisam de adaptação ou instalação independente. Consulte o projeto original antes de redistribuir componentes de terceiros.
+
+**Criar legenda inicial.** Depois de transcrever, execute PYTHON ferramentas/gerar_srt.py transcricao.json legenda.srt. Revise texto, divisões e sincronia no editor e confira com PYTHON ferramentas/validar_srt.py legenda.srt.
+
+**Reduzir ruído da gravação.** Para comparar uma limpeza de fala com o áudio original, use o [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) em um ambiente separado. Exporte um trecho de voz em WAV a 48 kHz, processe com a versão indicada pelo projeto e compare palavras com sons de “s” e “f” em volumes semelhantes. Guarde a alternativa que preservar melhor as palavras.
+
+**Usar uma IA auxiliar local.** Com [Ollama](https://ollama.com/download) instalado, execute `ollama list` para conferir os modelos disponíveis. Escolha um que caiba na memória do computador, rode `ollama run NOME_DO_MODELO` e peça uma revisão específica, como “Qual frase deste roteiro é difícil de dizer em voz alta?”. Entregue apenas o trecho necessário. Leia a sugestão antes de aplicá-la. O projeto continua em CONTINUAR.md para qualquer assistente.
+
+Veja também [batidas, tom de voz, grade de quadros e separação de voz](extensoes.pt-BR.md) e os [papéis da IA na produção](papeis.pt-BR.md).

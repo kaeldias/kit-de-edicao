@@ -59,6 +59,8 @@ def main():
     ap.add_argument("--inicio", default="nota de edição")
     ap.add_argument("--fim", default="fim da nota")
     a = ap.parse_args()
+    if not a.inicio.strip() or not a.fim.strip():
+        ap.error('Informe marcadores de início e fim com palavras.')
     dados = json.loads(Path(a.transcricao).read_text(encoding="utf-8-sig"))
     r = notas(dados, a.inicio, a.fim)
     for n in r:

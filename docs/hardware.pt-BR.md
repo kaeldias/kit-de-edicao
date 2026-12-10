@@ -4,7 +4,7 @@ Execute o instalador descrito no [guia inicial](../README.pt-BR.md). Ele prepara
 
 | O que o kit encontra | O que acontece na instalação | Como usar |
 |---|---|---|
-| CPU com FFmpeg/libx264 | Prepara o caminho básico de edição | Para forçar esse caminho, use `preparar_midia.py entrada.mp4 saida.mp4 --cpu` com o Python do kit. |
+| CPU com FFmpeg/libx264 | Prepara o caminho básico de edição | Para forçar esse caminho, use `ferramentas/preparar_midia.py entrada.mp4 saida.mp4 --cpu` com o Python do kit. |
 | Codificador Intel QSV, NVIDIA NVENC, AMD AMF ou Apple VideoToolbox | O FFmpeg tenta codificar quadros e seleciona o primeiro que funciona | O preparo de mídia usa a seleção. Se o arquivo real falhar com a GPU, tenta novamente na CPU. |
 | NPU Intel identificada | Instala o OpenVINO no ambiente do kit quando necessário. Compila um pequeno modelo na NPU, executa e confere o resultado numérico | Procure a mensagem `Verified inference on Intel NPU`. Para medir um modelo OpenVINO compatível, use o `benchmark_app` do ambiente com `-m modelo.xml -d NPU`. |
 | Outra NPU identificada ou Mac com Apple Silicon | Mostra o dispositivo ou a arquitetura. A disponibilidade para inferência depende do sistema, do modelo e do runtime | Para um modelo compatível, consulte [AMD Ryzen AI](https://ryzenai.docs.amd.com/), [Qualcomm QNN](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html) ou [Apple Core ML](https://developer.apple.com/documentation/coreml). Esses caminhos precisam de validação no dispositivo. |

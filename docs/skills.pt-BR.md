@@ -18,3 +18,7 @@ Para passar o trabalho ao Claude, Codex ou outra IA, mantenha uma nota de contin
     Arquivos: roteiro.md, exportacao-03.mp4 e fontes/.
 
 Uma nota com dados pessoais deve ficar fora do repositório público. O [kit de escrita](https://github.com/kaeldias/kit-de-escrita) contém modelos de roteiro e continuidade.
+
+Veja [quem faz o quê na edição](papeis.pt-BR.md) para os doze papéis de produção e um exemplo de roteiro.
+
+Documentação oficial sobre skills de projeto: [Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) · [Antigravity](https://antigravity.google/docs/ide/skills)

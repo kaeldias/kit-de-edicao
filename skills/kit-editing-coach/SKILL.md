@@ -15,3 +15,5 @@ When the user opens the kit and asks what to do, offer three starting points in 
 - **Footage → edit.** Inventory the originals. Help choose one exchange or action that makes sense on its own. Show why a particular in/out point works. Produce a short preview with the tools actually available and name its path. Invite the user to check whether the sound, captions and cut feel right before applying the edit to the full piece.
 - **Practice.** Use the installer sample and the tutorial in the user's language. Give one achievable action, the expected visible or audible result, and a way to check it. If asked to perform the edit and the tools are available, run them and show the output.
 - **Resume.** Read the project's CONTINUAR.md and continue at its recorded next action. If another assistant will take over, include the script or edit list, latest preview and what the user approved.
+
+For a specialized production task, use docs/roles.en.md or docs/papeis.pt-BR.md to select the appropriate role and evidence to deliver.

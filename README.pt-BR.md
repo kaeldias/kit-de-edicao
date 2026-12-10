@@ -4,6 +4,8 @@
 
 Primeira vez aqui? Extraia o ZIP, abra o terminal na pasta extraída e execute o instalador abaixo para seu sistema.
 
+**Prefere instalar pelo chat?** Extraia o ZIP, abra a pasta inteira no seu assistente e cole: “Leia o README.pt-BR.md desta pasta, execute o instalador adequado ao meu sistema e me guie no primeiro exercício.” Se o aplicativo pedir permissão para usar o terminal, confira o comando exibido.
+
 [English](README.md) · [Tutorial de edição do início à exportação](docs/tutorial.pt-BR.md) · [Skills e continuidade](docs/skills.pt-BR.md)
 
 O kit funciona em computadores de diferentes marcas com Windows, macOS ou Linux. Para exportar em H.264, basta a CPU e uma versão do FFmpeg com libx264.
@@ -68,7 +70,7 @@ As ferramentas exigem destinos novos. A folha reúne quadros com tempos e cria u
 
 1. Mantenha os originais em uma pasta separada. Prepare cópias para edição; a conversão HDR para SDR deve ser conferida visualmente.
 2. Monte o vídeo em seu editor. Planeje a abertura, preserve o sentido das falas e use cortes e efeitos a serviço da história.
-3. Acrescente legendas revisadas, legíveis e afastadas das bordas e dos controles das plataformas. Esta versão não transcreve nem cria legendas automaticamente.
+3. Acrescente legendas revisadas, legíveis e afastadas das bordas e dos controles das plataformas. Para criar um rascunho, transcreva o áudio e converta os trechos para SRT com os comandos do [catálogo](docs/ferramentas.pt-BR.md).
 4. Normalize se necessário, gere a folha, assista e escute o vídeo completo. Verifique sincronização, cortes, textos, privacidade e qualidade em uma tela pequena. A folha não substitui essa revisão.
 5. Exporte uma cópia adequada ao destino e confira o arquivo exportado. Veja [guia de revisão](docs/revisao.md).
 

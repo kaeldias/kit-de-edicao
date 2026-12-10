@@ -18,3 +18,7 @@ Maintain a project note so Claude, Codex or another agent can continue. This exa
     Files: script.md, export-03.mp4 and sources/.
 
 Keep notes with private data outside public repositories. The [writing kit](https://github.com/kaeldias/kit-de-escrita) offers script and continuity templates.
+
+See [who does what in an edit](roles.en.md) for the twelve production roles and a script example.
+
+Official workspace skill documentation: [Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) · [Antigravity](https://antigravity.google/docs/ide/skills)

@@ -25,13 +25,13 @@ Use the environment's Python shown above to install optional dependencies. Exter
 
 **Separate vocals and music.** Install the external Demucs package with `PYTHON -m pip install demucs`, then run `PYTHON -m demucs --two-stems vocals -d cpu -o separated input.wav`. The model downloads on first use. Vocal and accompaniment files appear in subfolders under `separated`. Listen to the result. See the [Demucs project](https://github.com/facebookresearch/demucs) for installation and licensing.
 
-**Intel CPU, GPU or NPU transcription.** Install `PYTHON -m pip install openvino-genai huggingface-hub`, then download a model using `PYTHON -c "from huggingface_hub import snapshot_download; snapshot_download('OpenVINO/whisper-small-int8-ov', local_dir='modelos/whisper-small-int8-ov')"`. Run:
+**Intel CPU, GPU or NPU transcription.** Install `PYTHON -m pip install openvino-genai huggingface-hub`, then download a model using `PYTHON -c "from huggingface_hub import snapshot_download; snapshot_download('OpenVINO/whisper-small-int8-ov', local_dir='saidas/modelos/whisper-small-int8-ov')"`. Run:
 
 ```text
-PYTHON ferramentas/transcrever_openvino.py input.wav transcript.json --modelo modelos/whisper-small-int8-ov --dispositivo CPU --idioma en
+PYTHON ferramentas/transcrever_openvino.py input.wav transcript.json --modelo saidas/modelos/whisper-small-int8-ov --dispositivo CPU --idioma en
 ```
 
-Replace `CPU` with `GPU` or `NPU` after checking available devices and drivers using `PYTHON tools/npu.py` and the [hardware guide](hardware.en.md). The script saves timed segments, without word timestamps. For other processors, use the faster-whisper option in the table. `PYTHON ferramentas/indice_transcricao_local.py transcript.json` lists short indexed segments, and `--contexto ID` includes neighboring segments.
+Replace `CPU` with `GPU` or `NPU` after listing devices using `PYTHON -c "import openvino as ov; print(ov.Core().available_devices)"`, checking the NPU with `PYTHON tools/npu.py` and reading the [hardware guide](hardware.en.md). The script saves timed segments, without word timestamps. For other processors, use the faster-whisper option in the table. `PYTHON ferramentas/indice_transcricao_local.py transcript.json` lists short indexed segments, and `--contexto ID` includes neighboring segments.
 
 **Synthetic voice and voice cloning.** The local kit uses external Chatterbox and Kokoro projects with their own models and environments. Start with the official [Chatterbox](https://github.com/resemble-ai/chatterbox) or [Kokoro](https://github.com/hexgrad/kokoro) instructions, install their system requirements and generate a short sample. Reference audio belongs to its owner. Check voice permissions and model and content licenses.
 
@@ -46,3 +46,11 @@ Replace `CPU` with `GPU` or `NPU` after checking available devices and drivers u
 ## Coverage from the local kit
 
 The table, media inventory, transcript index and AI handoff instructions are included. The optional projects above add audio separation, voice, AI video and 3D. Episode-specific scripts, personal account publishing interfaces and separately distributed models require adaptation or independent installation. Review upstream terms before redistributing third-party components.
+
+**Create initial subtitles.** After transcription run PYTHON ferramentas/gerar_srt.py transcript.json subtitles.srt. Review wording, line breaks and synchronization in your editor, then check PYTHON ferramentas/validar_srt.py subtitles.srt.
+
+**Reduce recording noise.** To compare speech cleanup against the original, use [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) in a separate environment. Export a voice excerpt as a 48 kHz WAV, process it with the version recommended by the project and compare words containing “s” and “f” at similar loudness. Keep the version that preserves intelligibility.
+
+**Use a local AI helper.** With [Ollama](https://ollama.com/download) installed, run `ollama list` to check available models. Choose a model that fits the computer's memory, start `ollama run MODEL_NAME` and ask a specific question such as “Which line of this script is hard to say aloud?” Share only the necessary excerpt and review the suggestion before applying it. Keep progress in CONTINUAR.md for the next assistant.
+
+See also [beats, voice pitch, frame grids and stem separation](extensoes.en.md) and [production roles for the assistant](roles.en.md).
