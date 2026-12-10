@@ -123,6 +123,8 @@ Open a terminal in the repository folder and run:
 | `-Drivers` | `--drivers` | Opens the system's driver updates. See [hardware](docs/hardware.en.md). |
 | `-PularSkills` | `--skip-skills` | Installs without registering skills in the assistants' folders. |
 
+The installer also answers to `install.ps1` and `install.sh`, the names used by the writing kit, with the same options. On Windows, `-Test` and `-SkipSkills` work as `-Teste` and `-PularSkills`.
+
 ### What the installer does
 
 The installer creates a local Python environment, installs Python dependencies, and checks FFmpeg. It tries to install missing Python 3.10+, venv support and FFmpeg with winget, Homebrew, apt or dnf. Follow their prompts and system instructions. Other systems need these dependencies installed separately. It runs the bundled skills installer and creates a four-second synthetic test clip under saidas. Downloading packages needs internet access. Existing test outputs are preserved. See the [installation checks](https://github.com/kaeldias/kit-de-edicao/actions/workflows/install.yml) for the latest run on all three platforms.
@@ -208,7 +210,7 @@ If the problem persists, [open an issue](https://github.com/kaeldias/kit-de-edic
 
 ## Contributing
 
-Fixes, bug reports and ideas are welcome. See [how to contribute](CONTRIBUTING.md) to run the checks on your computer before sending a change. Changes in each version are listed in the [changelog](CHANGELOG.md).
+Fixes, bug reports and ideas are welcome. See [how to contribute](CONTRIBUTING.md) to run the checks on your computer before sending a change. Changes in each version are listed in the [changelog](CHANGELOG.md). Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Use, publishing and license
 

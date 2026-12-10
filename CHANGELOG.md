@@ -8,6 +8,8 @@ This file lists the changes that affect people using the kit. The format follows
 
 ### Acrescentado / Added
 
+- Código de conduta (`CODE_OF_CONDUCT.md`), com denúncia pelo próprio GitHub, sem e-mail pessoal.
+- O instalador também roda como `install.ps1` e `install.sh`, os nomes do kit de escrita. `instalar.ps1` e `instalar.sh` continuam valendo, e o CI testa os dois nomes.
 - `tools/diagnostico.py` confere Python, FFmpeg, ambiente do kit, skills e projeto inicial, diz como resolver o que falta e gera um resumo para issues.
 - Testes automáticos em `tests/` para validar_srt, gerar_srt e cortar_silencios, rodados no CI.
 - `CITATION.cff` para citar o kit em trabalhos acadêmicos.

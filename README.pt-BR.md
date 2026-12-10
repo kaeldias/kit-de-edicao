@@ -121,6 +121,8 @@ Abra o terminal na pasta do repositório e execute:
 | `-Drivers` | `--drivers` | Abre a atualização de drivers do sistema. Veja [hardware](docs/hardware.pt-BR.md). |
 | `-PularSkills` | `--skip-skills` | Instala sem registrar as skills nas pastas dos assistentes. |
 
+O instalador também atende pelos nomes `install.ps1` e `install.sh`, os mesmos do kit de escrita, com as mesmas opções. No Windows, `-Test` e `-SkipSkills` valem como `-Teste` e `-PularSkills`.
+
 ### O que o instalador faz
 
 O instalador cria um ambiente Python isolado, registra as skills embarcadas e tenta instalar Python, suporte a venv e FFmpeg quando faltam. Usa winget no Windows, Homebrew no macOS, apt ou dnf em sistemas Linux compatíveis. Em outros sistemas, instale os requisitos pelo gerenciador disponível. O teste cria um vídeo sintético em saidas. Os [testes de instalação](https://github.com/kaeldias/kit-de-edicao/actions/workflows/install.yml) mostram o resultado mais recente em cada sistema.
@@ -206,7 +208,7 @@ Se o problema continuar, [abra uma issue](https://github.com/kaeldias/kit-de-edi
 
 ## Contribuir
 
-Correções, relatos de problemas e sugestões são bem-vindos. Veja [como contribuir](CONTRIBUTING.md) para rodar as verificações no seu computador antes de enviar uma mudança. As mudanças de cada versão ficam em [CHANGELOG.md](CHANGELOG.md).
+Correções, relatos de problemas e sugestões são bem-vindos. Veja [como contribuir](CONTRIBUTING.md) para rodar as verificações no seu computador antes de enviar uma mudança. As mudanças de cada versão ficam em [CHANGELOG.md](CHANGELOG.md). Quem participa segue o [código de conduta](CODE_OF_CONDUCT.md).
 
 ## Uso, publicação e licença
 

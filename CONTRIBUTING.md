@@ -4,7 +4,7 @@
 
 ## Português
 
-Obrigado por ajudar a melhorar o kit. Relatos de problemas, correções de texto e ferramentas novas são bem-vindos.
+Obrigado por ajudar a melhorar o kit. Ao participar, siga o [código de conduta](CODE_OF_CONDUCT.md). Relatos de problemas, correções de texto e ferramentas novas são bem-vindos.
 
 ### Relatar um problema
 
@@ -41,7 +41,7 @@ No Windows, use `powershell -ExecutionPolicy Bypass -File ./instalar.ps1 -Teste`
 
 ## English
 
-Thank you for helping improve the kit. Bug reports, text fixes and new tools are welcome.
+Thank you for helping improve the kit. By taking part, you agree to follow the [code of conduct](CODE_OF_CONDUCT.md). Bug reports, text fixes and new tools are welcome.
 
 ### Report a problem
 

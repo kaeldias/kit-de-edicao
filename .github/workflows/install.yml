@@ -29,6 +29,13 @@ jobs:
       - name: Install on macOS and Linux
         if: runner.os != 'Windows'
         run: bash instalar.sh --test
+      - name: Run the installer under its alternate name on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./install.ps1 -Test -SkipSkills
+      - name: Run the installer under its alternate name on macOS and Linux
+        if: runner.os != 'Windows'
+        run: bash install.sh --test --skip-skills
       - name: Export H.264 using only the CPU
         shell: python
         run: |
