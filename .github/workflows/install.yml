@@ -1,7 +1,16 @@
 name: Install and try the kit
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+# One run per branch or pull request: a newer push cancels the older run,
+# so macOS runners are not requested twice for the same change.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   install:
     strategy:
