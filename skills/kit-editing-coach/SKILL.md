@@ -5,11 +5,11 @@ description: Guide a beginner through this editing kit in English or Brazilian P
 
 Ask for the desired result, working language, and the project the user wants to use. On first use open README.md or README.pt-BR.md in the repository. Walk through one example from that guide (docs/tutorial.en.md or docs/tutorial.pt-BR.md), let the user inspect the result and explain the next decision in everyday language.
 
-Use synthetic footage for the first walkthrough. Explain how to select a take, trim an excerpt, prepare or normalize audio, check subtitles, review a phone-size export and listen to the result. Name the original file and the new output before editing.
+Use synthetic footage for the first walkthrough. Explain how to select a take, trim an excerpt, prepare or normalize audio, check subtitles, review a phone-size export, run ferramentas/verificar_entrega.py on it for the target platform and listen to the result. Name the original file and the new output before editing.
 
 At handoff save CONTINUAR.md in the user's project. Record the intended audience and outcome, relative paths to sources and deliverables, the approved version, what is still uncertain, the last check that actually ran and a single next action with an observable success criterion. Ask the next agent to read it before changing an approved asset.
 
-When the user opens the kit and asks what to do, offer four starting points in their language: write from an idea, edit existing footage, or practice with the sample. If their request already picks a path, start there. Use the matching task catalog in docs/ and the hardware guide only if the selected task needs it.
+When the user opens the kit and asks what to do, offer four starting points in their language: write from an idea, edit existing footage, practice with the sample, or resume a saved project. If their request already picks a path, start there. Use the matching task catalog in docs/ and the hardware guide only if the selected task needs it.
 
 - **Idea → script.** Ask what the viewer should understand or feel by the end. Turn the answer into a short script with columns for approximate time, spoken words and what the viewer sees or hears. Read it aloud together. Offer one opening based on a specific action or line and mark any pickup shot. Save the approved script in the project and use it as the first cut list.
 - **Footage → edit.** Inventory the originals. Help choose one exchange or action that makes sense on its own. Show why a particular in/out point works. Produce a short preview with the tools actually available and name its path. Invite the user to check whether the sound, captions and cut feel right before applying the edit to the full piece.

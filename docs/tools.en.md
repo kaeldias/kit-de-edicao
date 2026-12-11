@@ -15,6 +15,7 @@ After installation, open a terminal in the kit directory. Replace `PYTHON` with 
 | Create short subtitles | `PYTHON ferramentas/gerar_srt.py transcript.json subtitles.srt --palavras-por-legenda 3` | Included. Splits each segment into subtitles of up to N words. |
 | Generate sound effects | `PYTHON ferramentas/gerar_sfx.py effects` | Included. Use a new output folder. Pick and adjust the synthetic effects during editing. |
 | Validate subtitles | `PYTHON ferramentas/validar_srt.py subtitles.srt` | Included. Checks SRT structure and timing. Compare text and synchronization against speech. |
+| Check before publishing | `PYTHON ferramentas/verificar_entrega.py video.mp4 --plataforma reels` | Included. FFmpeg. Checks size, aspect ratio, duration, rotation, color format (yuv420p), codec and loudness (-14 LUFS ±2, true peak up to -1 dBTP) for reels, tiktok, shorts or youtube. Add `--sem-volume` to skip the slower loudness pass and `--duracao-max` if your account has another limit. |
 | Review an edit | `PYTHON ferramentas/folha_revisao.py video.mp4 review` | Included. Produces timestamped frames and a review form. Watch and listen to the full export too. |
 | Plan shots | `PYTHON ferramentas/prompt_cinema_json.py --teste` | Included. Prompt template for characters, framing and continuity. |
 | Detect music beats | `PYTHON ferramentas/batidas.py music.mp3 beats.json` | Optional. Install `PYTHON -m pip install librosa`. See [audio tools](extensoes.en.md). |

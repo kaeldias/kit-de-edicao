@@ -1,0 +1,45 @@
+name: Problema / Bug report
+description: Algo não funcionou como o guia descreve / Something did not work as the guide describes
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não anexe gravações pessoais, senhas ou tokens. Descreva o arquivo em vez de enviá-lo.
+        Do not attach personal footage, passwords or tokens. Describe the file instead of uploading it.
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema / Operating system
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: comando
+    attributes:
+      label: Comando que você rodou / Command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que aconteceu / What happened
+      description: Cole a mensagem de erro completa / Paste the full error message
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava / What you expected
+  - type: textarea
+    id: arquivo
+    attributes:
+      label: Arquivo de entrada / Input file
+      description: Duração, resolução, origem (celular, câmera, tela) / Duration, resolution, source (phone, camera, screen)
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Resultado do diagnóstico / Readiness check output
+      description: Cole o que `python tools/diagnostico.py` mostrou / Paste what `python tools/diagnostico.py` printed
+      render: text
