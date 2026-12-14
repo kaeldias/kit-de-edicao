@@ -104,3 +104,7 @@ Author-owned code uses MIT. Author-owned documentation and templates use CC BY 4
 Open this repository folder in Codex, Claude Code or Antigravity after setup. Try this first message:
 
 > Use kit-editing-coach. Walk me through the first example one step at a time. Explain what each step changes and let me inspect the result. Save our progress in my project’s CONTINUAR.md so I can continue with another assistant.
+
+## Test a scene without personal media
+
+Run `python tools/check_creative.py` to list locally available tools and styles. Once you trust your installed Lemo Opuscar library, use `python tools/check_creative.py --render` to generate and check a temporary clip. [Setup, checks and style selection](docs/extensoes.en.md#scene-test).

@@ -103,3 +103,7 @@ Leia [fluxo de vídeo e IA local](docs/video-ia-local.md) para conhecer ferramen
 Depois da instalação, abra a pasta do kit no Codex, Claude Code ou Antigravity e experimente este primeiro pedido:
 
 > Use kit-editing-coach. Me acompanhe no primeiro exemplo, uma etapa por vez. Explique o que muda em cada etapa e me deixe conferir o resultado. Salve nosso progresso no CONTINUAR.md do meu projeto para eu continuar com outra IA.
+
+## Teste de cena sem material pessoal
+
+Rode `python tools/check_creative.py` para localizar ferramentas opcionais e listar os estilos disponíveis. Com o Lemo Opuscar instalado e revisado, use `python tools/check_creative.py --render` para gerar e validar um vídeo temporário. [Preparação, critérios e escolha de estilo](docs/extensoes.pt-BR.md#teste-de-cena).
