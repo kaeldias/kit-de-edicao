@@ -63,3 +63,5 @@ jobs:
                   entry = Path(folder, "skills", name, "SKILL.md")
                   assert entry.is_file(), entry
                   assert Path("skills", name, "SKILL.md").is_file()
+      - name: Run offline regression tests
+        run: python -m unittest discover -s tests
