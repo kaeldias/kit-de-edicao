@@ -102,7 +102,8 @@ jobs:
           from pathlib import Path
           venv = Path(".venv") / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
           # These run an action without arguments or need an optional package.
-          skip = {"batidas.py", "codificador.py", "curvas_movimento.py", "install_skills.py"}
+          # kit_media.py is a module without a command line; retention.py takes a CSV path, not --help.
+          skip = {"batidas.py", "codificador.py", "curvas_movimento.py", "install_skills.py", "kit_media.py", "retention.py"}
           scripts = sorted(Path("ferramentas").glob("*.py")) + sorted(Path("tools").glob("*.py"))
           failed = []
           for script in scripts:

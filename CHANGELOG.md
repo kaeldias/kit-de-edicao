@@ -27,6 +27,20 @@ This file lists the changes that affect people using the kit. The format follows
 - A skill kit-editing-coach lista os quatro pontos de partida que anuncia.
 - O README em inglês aponta para o guia de IA local em inglês.
 
+## 2026-12-16
+
+### Acrescentado / Added
+
+- Pesquisa de fontes e mídia com licença (`tools/kit_sources.py`, `tools/kit_media.py`), com cache para uso sem internet e guia em `docs/sources.md`.
+- Comparação de retenção entre aberturas (`tools/retention.py`), com CSV fictício e guia em `docs/retention.md`.
+
+## 2026-12-14
+
+### Acrescentado / Added
+
+- `tools/check_creative.py` localiza ferramentas opcionais, lista estilos e, com `--render`, gera e confere uma cena sintética.
+- Testes de regressão sem internet rodados no CI.
+
 ## 2026-12-10
 
 ### Acrescentado / Added

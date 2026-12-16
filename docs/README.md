@@ -12,9 +12,11 @@ Every guide is available in Portuguese and English. Start with the tutorial if t
 | Conferir antes de publicar / Checks before publishing | [Revisão](revisao.md) | [Review](review.en.md) |
 | Quando algo sai errado / When something goes wrong | [Armadilhas](armadilhas.md) | [Pitfalls](pitfalls.md) |
 | GPU, NPU e drivers / GPU, NPU and drivers | [Hardware](hardware.pt-BR.md) | [Hardware](hardware.en.md) |
-| Tom de voz, batidas, grade de quadros, separação de voz / Pitch, beats, frame grids, vocal separation | [Análise e áudio](extensoes.pt-BR.md) | [Analysis and audio](extensoes.en.md) |
+| Tom de voz, batidas, grade de quadros, separação de voz, teste de cena / Pitch, beats, frame grids, vocal separation, scene test | [Análise e áudio](extensoes.pt-BR.md) | [Analysis and audio](extensoes.en.md) |
 | Imagens e vídeo com IA local / Images and video with local AI | [Vídeo e IA local](video-ia-local.md) | [Local AI](local-ai.en.md) |
 | Skills e continuidade entre IAs / Skills and AI handoff | [Skills](skills.pt-BR.md) | [Skills](skills.en.md) |
+| Pesquisa de fontes e mídia com licença / Source and licensed media search | [Fontes e mídia / Sources and media](sources.md) | [Fontes e mídia / Sources and media](sources.md) |
+| Comparar a retenção de duas aberturas / Compare retention of two openings | [Retenção / Retention](retention.md) | [Retenção / Retention](retention.md) |
 | Modelo de nota de continuidade / Handoff note template | [Modelo bilíngue / Bilingual template](handoff-template.md) | [Modelo bilíngue / Bilingual template](handoff-template.md) |
 
 Ao criar um guia novo, escreva as duas versões e acrescente uma linha a esta tabela. Veja [como contribuir](../CONTRIBUTING.md).

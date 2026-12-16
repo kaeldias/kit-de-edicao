@@ -20,6 +20,8 @@ Prepare short videos with Python, FFmpeg, and optional AI-assisted workflows. Th
 - [Try without personal files](#try-without-personal-files)
 - [Editing workflow](#editing-workflow)
 - [Additional tools](#additional-tools)
+- [Test a scene without personal media](#test-a-scene-without-personal-media)
+- [Research and media search](#research-and-media-search)
 - [Documentation](#documentation)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
@@ -178,6 +180,16 @@ python ferramentas/validar_srt.py exemplos/legenda.srt
 Reference analysis samples frames and estimates cuts, colors and visual variation; it does not transcribe or identify the real intention or camera movement. Measurements are approximations that need human review. The prompt example describes a fictional character and works as a starting point, without guaranteeing consistency. Bézier curves are functions for use in scripts; they do not create real motion in a static scene. The SRT validator checks structure, order and overlaps, but does not check the text, sync with speech or visual fit.
 
 Read [local video and AI workflow](docs/local-ai.en.md) for optional tools and hardware limits. No model is included or downloaded automatically.
+
+## Test a scene without personal media
+
+Run `python tools/check_creative.py` to list locally available tools and styles. Once you trust your installed Lemo Opuscar library, use `python tools/check_creative.py --render` to generate and check a temporary clip. [Setup, checks and style selection](docs/extensoes.en.md#scene-test).
+
+## Research and media search
+
+Run from the kit root with Python 3.10+. [Search examples, licensing and offline use](docs/sources.md).
+
+Try `python -X utf8 tools/kit_sources.py audio rain`. Run `python -X utf8 tools/retention.py` to compare two fictional openings. [How to measure retention](docs/retention.md).
 
 ## Documentation
 

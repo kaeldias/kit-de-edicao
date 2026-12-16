@@ -20,6 +20,8 @@ Edite vídeos curtos no seu computador com Python e FFmpeg, sozinho ou com a aju
 - [Experimente sem arquivos pessoais](#experimente-sem-arquivos-pessoais)
 - [Fluxo de edição](#fluxo-de-edição)
 - [Ferramentas adicionais](#ferramentas-adicionais)
+- [Teste de cena sem material pessoal](#teste-de-cena-sem-material-pessoal)
+- [Pesquisa de fontes e mídia](#pesquisa-de-fontes-e-mídia)
 - [Documentação](#documentação)
 - [Problemas comuns](#problemas-comuns)
 - [Contribuir](#contribuir)
@@ -176,6 +178,22 @@ python ferramentas/validar_srt.py exemplos/legenda.srt
 A análise de referência amostra imagens e estima cortes, cores e variação visual; não transcreve nem identifica a intenção ou movimento real da câmera. As medições são aproximações que precisam de revisão humana. O exemplo de prompt descreve uma personagem fictícia e serve como ponto de partida, sem garantir consistência. Curvas Bézier são funções para uso em scripts; não criam movimento real em uma cena estática. O validador SRT verifica estrutura, ordem e sobreposições, mas não confere o texto, sincronia com a fala ou adequação visual.
 
 Leia [fluxo de vídeo e IA local](docs/video-ia-local.md) para conhecer ferramentas opcionais e limitações de hardware. Nenhum modelo é incluído ou baixado automaticamente.
+
+## Teste de cena sem material pessoal
+
+Rode `python tools/check_creative.py` para localizar ferramentas opcionais e listar os estilos disponíveis. Com o Lemo Opuscar instalado e revisado, use `python tools/check_creative.py --render` para gerar e validar um vídeo temporário. [Preparação, critérios e escolha de estilo](docs/extensoes.pt-BR.md#teste-de-cena).
+
+## Pesquisa de fontes e mídia
+
+Use Python 3.10+ na raiz do kit. A consulta retorna até cinco registros e tenta outra fonte em caso de erro ou falta de resultados. [Exemplos, licenças e uso sem internet](docs/sources.md).
+
+~~~sh
+python -X utf8 tools/kit_sources.py audio rain
+python -X utf8 tools/kit_sources.py video rain
+python -X utf8 tools/retention.py
+~~~
+
+O último comando compara duas aberturas com dados fictícios. [Como medir a retenção](docs/retention.md).
 
 ## Documentação
 
