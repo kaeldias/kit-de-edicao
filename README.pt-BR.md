@@ -107,3 +107,15 @@ Depois da instalação, abra a pasta do kit no Codex, Claude Code ou Antigravity
 ## Teste de cena sem material pessoal
 
 Rode `python tools/check_creative.py` para localizar ferramentas opcionais e listar os estilos disponíveis. Com o Lemo Opuscar instalado e revisado, use `python tools/check_creative.py --render` para gerar e validar um vídeo temporário. [Preparação, critérios e escolha de estilo](docs/extensoes.pt-BR.md#teste-de-cena).
+
+## Pesquisa de fontes e mídia
+
+Use Python 3.10+ na raiz do kit. A consulta retorna até cinco registros e tenta outra fonte em caso de erro ou falta de resultados. [Exemplos, licenças e uso sem internet](docs/sources.md).
+
+~~~sh
+python -X utf8 tools/kit_sources.py audio rain
+python -X utf8 tools/kit_sources.py video rain
+python -X utf8 tools/retention.py
+~~~
+
+O último comando compara duas aberturas com dados fictícios. [Como medir a retenção](docs/retention.md).

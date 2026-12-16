@@ -108,3 +108,9 @@ Open this repository folder in Codex, Claude Code or Antigravity after setup. Tr
 ## Test a scene without personal media
 
 Run `python tools/check_creative.py` to list locally available tools and styles. Once you trust your installed Lemo Opuscar library, use `python tools/check_creative.py --render` to generate and check a temporary clip. [Setup, checks and style selection](docs/extensoes.en.md#scene-test).
+
+## Research and media search
+
+Run from the kit root with Python 3.10+. [Search examples, licensing and offline use](docs/sources.md).
+
+Try `python -X utf8 tools/kit_sources.py audio rain`. Run `python -X utf8 tools/retention.py` to compare two fictional openings. [How to measure retention](docs/retention.md).
