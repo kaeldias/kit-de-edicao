@@ -187,7 +187,10 @@ def main():
     ap.add_argument("pasta", type=Path, help="Pasta contendo vídeos (.mp4, .mov, .mkv)")
     ap.add_argument("--gerar-guia", action="store_true", help="Gera <pasta>/guia_estilo_medido.md com métricas numéricas")
     args = ap.parse_args()
-    analisar_pasta(args.pasta, gerar_guia=args.gerar_guia)
+    try:
+        analisar_pasta(args.pasta, gerar_guia=args.gerar_guia)
+    except FileNotFoundError as erro:
+        ap.error(str(erro))
 
 
 if __name__ == "__main__":

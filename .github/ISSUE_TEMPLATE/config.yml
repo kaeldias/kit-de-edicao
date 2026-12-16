@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Tutorial e documentação / Tutorial and documentation
+    url: https://github.com/kaeldias/kit-de-edicao/blob/main/docs/README.md
+    about: Confira os guias antes de abrir uma issue / Check the guides before opening an issue

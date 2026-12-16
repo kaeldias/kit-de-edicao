@@ -15,6 +15,7 @@ Depois de instalar o kit, abra um terminal na pasta dele. Nos exemplos, substitu
 | Criar legenda curta | `PYTHON ferramentas/gerar_srt.py transcricao.json legenda.srt --palavras-por-legenda 3` | Incluído. Divide cada trecho em legendas de até N palavras. |
 | Criar efeitos sonoros | `PYTHON ferramentas/gerar_sfx.py efeitos` | Incluído. Pasta de saída nova. Efeitos sintéticos para escolher e ajustar na montagem. |
 | Conferir arquivo de legendas | `PYTHON ferramentas/validar_srt.py legenda.srt` | Incluído. Confere formato e tempos. Compare texto e sincronia com a fala. |
+| Conferir antes de publicar | `PYTHON ferramentas/verificar_entrega.py video.mp4 --plataforma reels` | Incluído. FFmpeg. Confere tamanho, proporção, duração, rotação, formato de cor (yuv420p), codificação e volume (-14 LUFS ±2, pico até -1 dBTP) para reels, tiktok, shorts ou youtube. Use `--sem-volume` para ir mais rápido e `--duracao-max` se o limite da sua conta for outro. |
 | Revisar a montagem | `PYTHON ferramentas/folha_revisao.py video.mp4 revisao` | Incluído. Gera quadros com tempo e um formulário de revisão. Assista ao vídeo e ouça o áudio também. |
 | Planejar imagens e cenas | `PYTHON ferramentas/prompt_cinema_json.py --teste` | Incluído. Modelo de prompt para personagens, enquadramento e continuidade. |
 | Detectar batidas musicais | `PYTHON ferramentas/batidas.py musica.mp3 batidas.json` | Opcional. Instale `PYTHON -m pip install librosa`. Veja [ferramentas de áudio](extensoes.pt-BR.md). |

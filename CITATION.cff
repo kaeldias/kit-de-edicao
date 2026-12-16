@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Se usar este kit em um trabalho, cite-o assim. / If you use this kit in your work, please cite it as below."
+title: "Kit de edição local"
+type: software
+authors:
+  - given-names: Sael
+    family-names: Dias
+repository-code: "https://github.com/kaeldias/kit-de-edicao"
+abstract: "Edite vídeos curtos no seu computador com Python e FFmpeg, sozinho ou com a ajuda de uma IA. O kit prepara mídia, normaliza o áudio, corta silêncios, gera e confere legendas SRT e monta folhas de revisão."
+keywords:
+  - edição de vídeo
+  - video editing
+  - FFmpeg
+  - legendas
+  - assistentes de IA
+license:
+  - MIT
+  - CC-BY-4.0

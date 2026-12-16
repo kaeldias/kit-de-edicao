@@ -1,0 +1,18 @@
+name: Ideia / Feature request
+description: Sugira uma ferramenta, um guia ou uma melhoria / Suggest a tool, a guide or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: tarefa
+    attributes:
+      label: Que tarefa de edição você quer fazer? / What editing task do you want to do?
+    validations:
+      required: true
+  - type: textarea
+    id: hoje
+    attributes:
+      label: Como você faz isso hoje? / How do you do it today?
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Como saber que deu certo? / How would you know it worked?

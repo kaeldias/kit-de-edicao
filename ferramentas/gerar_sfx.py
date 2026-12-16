@@ -1,7 +1,7 @@
 """Gera um pacote de efeitos sonoros sintetizados (sem direitos autorais de terceiros).
 Uso: python gerar_sfx.py [pasta_saida]
 """
-import sys
+import argparse
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
@@ -56,7 +56,11 @@ def save(name, x, stereo_pan=None):
 
 def main():
     global out
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "sfx")
+    parser = argparse.ArgumentParser(description="Gera um pacote de efeitos sonoros sintetizados.")
+    parser.add_argument("pasta_saida", nargs="?", type=Path,
+                        default=Path(__file__).resolve().parent.parent / "sfx",
+                        help="pasta nova para os arquivos WAV (padrão: sfx na raiz do kit)")
+    out = parser.parse_args().pasta_saida
     if out.exists():
         raise SystemExit(f"Escolha uma pasta de saída que ainda não exista: {out}")
     out.mkdir(parents=True)
