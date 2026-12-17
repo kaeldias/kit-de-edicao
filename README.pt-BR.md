@@ -119,3 +119,6 @@ python -X utf8 tools/retention.py
 ~~~
 
 O último comando compara duas aberturas com dados fictícios. [Como medir a retenção](docs/retention.md).
+
+- [Comparação local e TokenEconomizer opcional](docs/local-comparison.md)
+- [Seis cenas editáveis em Manim](exemplos/manim/README.md)

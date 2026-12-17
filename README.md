@@ -114,3 +114,6 @@ Run `python tools/check_creative.py` to list locally available tools and styles.
 Run from the kit root with Python 3.10+. [Search examples, licensing and offline use](docs/sources.md).
 
 Try `python -X utf8 tools/kit_sources.py audio rain`. Run `python -X utf8 tools/retention.py` to compare two fictional openings. [How to measure retention](docs/retention.md).
+
+- [Local comparison and optional TokenEconomizer](docs/local-comparison.md)
+- [Six editable Manim scenes](exemplos/manim/README.md)
